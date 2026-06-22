@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Strategic Management — MGMT 497 · Chapter 1 + Sanderson Farms (Live Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#140A0D;
+  --ink-2:#1C0E12;
+  --panel:rgba(255,255,255,.038);
+  --panel-2:rgba(255,255,255,.066);
+  --line:rgba(244,54,76,.22);
+  --line-soft:rgba(255,255,255,.10);
+  --amaranth:#F4364C;
+  --amaranth-soft:#FF738A;
+  --amaranth-deep:#B11E33;
+  --amaranth-glow:rgba(244,54,76,.40);
+  --paper:#FBEEEF;
+  --muted:#CBA9AE;
+  --soft:#9A767C;
+  --gold:#F5B84B;
+  --teal:#2FC6AE;
+  --ok:#84D45F;
+  --warn:#F5894B;
+  --shadow:0 26px 64px rgba(0,0,0,.52);
+  --radius:13px;
+  --r-sm:9px;
+  --display:"Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body:"IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;margin:0;overflow:hidden;}
+body{
+  color:var(--paper);
+  font-family:var(--body);
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(circle at 16% -4%, rgba(244,54,76,.20), transparent 36%),
+    radial-gradient(circle at 92% 8%, rgba(245,184,75,.09), transparent 30%),
+    radial-gradient(circle at 78% 104%, rgba(244,54,76,.16), transparent 40%),
+    linear-gradient(150deg,#160A0E 0%, #1A0C11 48%, #11070A 100%);
+}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;}
+::selection{background:var(--amaranth);color:#fff;}
+
+/* ---------- DECK SHELL ---------- */
+.deck{height:100vh;display:grid;grid-template-rows:4px 1fr auto;}
+.topline{position:relative;background:rgba(255,255,255,.05);overflow:hidden;}
+.topline #topfill{position:absolute;inset:0 100% 0 0;background:linear-gradient(90deg,var(--amaranth-deep),var(--amaranth),var(--amaranth-soft));transition:right .4s cubic-bezier(.4,0,.2,1);box-shadow:0 0 14px var(--amaranth-glow);}
+.slides{position:relative;min-height:0;overflow:hidden;--s:1;}
+.slide{
+  position:absolute;top:50%;left:50%;
+  width:1280px;height:720px;box-sizing:border-box;
+  padding:30px 54px 26px;
+  display:grid;grid-template-rows:auto 1fr;gap:16px;
+  opacity:0;pointer-events:none;
+  transform:translate(-50%,-50%) scale(var(--s));
+  transform-origin:center center;
+  transition:opacity .34s ease;
+  overflow:hidden;
+}
+.slide.active{opacity:1;pointer-events:auto;}
+
+/* ---------- SLIDE HEAD ---------- */
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:13px;}
+.kicker{margin:0 0 8px;color:var(--amaranth);font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:10px;}
+.kicker::before{content:"";width:22px;height:2px;background:var(--amaranth);display:inline-block;}
+h1,h2,h3,h4{margin:0;font-family:var(--display);letter-spacing:-.01em;font-weight:600;line-height:1.04;}
+h1{font-size:46px;max-width:20ch;}
+h2{font-size:34px;}
+h3{font-size:20px;}
+h4{font-size:15.5px;font-weight:500;}
+p{margin:0;color:var(--muted);font-size:15px;line-height:1.5;}
+.lead{color:var(--paper);font-size:17px;line-height:1.5;}
+.sno{color:var(--soft);font-family:var(--mono);font-size:13px;font-weight:500;white-space:nowrap;letter-spacing:.05em;}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amaranth-soft);border:1px solid var(--line);border-radius:100px;padding:3px 10px;}
+
+/* ---------- CONTENT LAYOUT ---------- */
+.content{min-height:0;display:grid;gap:14px;align-content:start;overflow:hidden;}
+.content::-webkit-scrollbar{width:0;}
+.content::-webkit-scrollbar-thumb{background:transparent;}
+.center{align-content:center;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch;}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.wide-left{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:stretch;}
+.wide-right{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:stretch;}
+.stack{display:grid;gap:12px;align-content:start;}
+
+/* ---------- PANELS ---------- */
+.panel{border:1px solid var(--line-soft);background:var(--panel);border-radius:var(--radius);padding:20px;min-width:0;box-shadow:var(--shadow);position:relative;}
+.panel.tint{background:linear-gradient(160deg,rgba(244,54,76,.10),rgba(244,54,76,.02));border-color:var(--line);}
+.panel.flush{box-shadow:none;}
+.panel h3{margin-bottom:10px;}
+.panel h4{margin-bottom:8px;color:var(--paper);}
+.panel p + p{margin-top:9px;}
+.edge{border-left:3px solid var(--amaranth);}
+.edge-gold{border-left:3px solid var(--gold);}
+.edge-teal{border-left:3px solid var(--teal);}
+
+/* eyebrow numbering */
+.numhead{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;}
+.num{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--amaranth);border:1px solid var(--line);border-radius:7px;padding:2px 8px;flex:none;}
+
+/* stat tiles */
+.stat{display:flex;flex-direction:column;gap:4px;}
+.stat .big{font-family:var(--display);font-weight:600;font-size:38px;line-height:1;color:var(--paper);}
+.stat .big.amar{color:var(--amaranth);}
+.stat .lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);}
+.delta-up{color:var(--ok);font-family:var(--mono);font-size:13px;}
+.delta-dn{color:var(--amaranth-soft);font-family:var(--mono);font-size:13px;}
+
+/* lists */
+ul.clean{margin:0;padding:0;list-style:none;display:grid;gap:9px;}
+ul.clean li{position:relative;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.46;}
+ul.clean li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--amaranth);border-radius:2px;transform:rotate(45deg);}
+ul.clean li b,ul.clean li strong{color:var(--paper);font-weight:600;}
+.muted-strong{color:var(--paper);font-weight:600;}
+
+/* mono data */
+.mono{font-family:var(--mono);}
+.amar{color:var(--amaranth);}
+.gold{color:var(--gold);}
+.teal{color:var(--teal);}
+.ok{color:var(--ok);}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.03em;border:1px solid var(--line-soft);border-radius:100px;padding:5px 12px;color:var(--muted);background:rgba(255,255,255,.02);}
+.chip.on{border-color:var(--amaranth);color:var(--paper);background:rgba(244,54,76,.16);}
+
+/* ---------- INTERACTIVE TOOL FRAME ---------- */
+.tool{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(165deg,rgba(244,54,76,.07),rgba(255,255,255,.018));box-shadow:var(--shadow);padding:18px;min-width:0;display:flex;flex-direction:column;gap:13px;}
+.tool-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.tool-title{display:flex;align-items:center;gap:10px;}
+.tool-title .dot{width:9px;height:9px;border-radius:50%;background:var(--amaranth);box-shadow:0 0 12px var(--amaranth-glow);animation:livepulse 2.4s infinite;}
+@keyframes livepulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.tool-title h3{font-size:19px;}
+.howto{font-size:12.5px;color:var(--soft);display:flex;align-items:center;gap:7px;font-family:var(--mono);letter-spacing:.02em;}
+.howto::before{content:"▸";color:var(--amaranth);}
+.live-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amaranth-soft);border:1px solid var(--line);border-radius:100px;padding:3px 9px;}
+
+/* buttons */
+.btn{font-family:var(--mono);font-size:13px;letter-spacing:.02em;border:1px solid var(--line-soft);border-radius:100px;padding:8px 16px;color:var(--paper);background:rgba(255,255,255,.03);transition:all .16s ease;display:inline-flex;align-items:center;gap:8px;}
+.btn:hover{border-color:var(--amaranth);background:rgba(244,54,76,.12);}
+.btn.primary{border-color:var(--amaranth);background:var(--amaranth);color:#fff;font-weight:500;box-shadow:0 8px 24px rgba(244,54,76,.28);}
+.btn.primary:hover{background:var(--amaranth-soft);border-color:var(--amaranth-soft);}
+.btn:focus-visible,.btnseg:focus-visible,.ratebtn:focus-visible{outline:2px solid var(--amaranth-soft);outline-offset:2px;}
+.btn.ghost{background:transparent;}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+
+/* segmented toggles */
+.seg{display:inline-flex;border:1px solid var(--line-soft);border-radius:100px;padding:3px;gap:3px;background:rgba(0,0,0,.2);flex-wrap:wrap;}
+.btnseg{font-family:var(--mono);font-size:12.5px;border-radius:100px;padding:6px 14px;color:var(--muted);transition:all .15s ease;}
+.btnseg.active{background:var(--amaranth);color:#fff;font-weight:500;}
+.btnseg:not(.active):hover{color:var(--paper);}
+
+/* sliders */
+.slider-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;}
+.slider-row label{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap;}
+.slider-row .val{font-family:var(--mono);font-size:13px;color:var(--amaranth);font-weight:600;min-width:54px;text-align:right;}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:100px;background:linear-gradient(90deg,var(--amaranth-deep),var(--amaranth));outline:none;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--amaranth);box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer;}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--amaranth);cursor:pointer;}
+
+/* rating buttons (IFE/EFE/CPM) */
+.rateset{display:inline-flex;gap:4px;}
+.ratebtn{width:30px;height:30px;border-radius:7px;border:1px solid var(--line-soft);font-family:var(--mono);font-size:13px;color:var(--muted);transition:all .14s ease;}
+.ratebtn.on{background:var(--amaranth);color:#fff;border-color:var(--amaranth);font-weight:600;}
+.ratebtn:hover{border-color:var(--amaranth-soft);}
+
+/* tool tables */
+.ttable{width:100%;border-collapse:collapse;font-size:13px;}
+.ttable th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line);}
+.ttable td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--muted);vertical-align:middle;}
+.ttable td.r,.ttable th.r{text-align:right;}
+.ttable td.c,.ttable th.c{text-align:center;}
+.ttable .score{font-family:var(--mono);color:var(--paper);font-weight:600;}
+.ttable tr.tot td{border-top:2px solid var(--line);border-bottom:none;color:var(--paper);font-weight:600;padding-top:9px;}
+.ttable .fac{color:var(--paper);}
+
+/* meter / gauge */
+.meter{position:relative;height:42px;border-radius:9px;background:linear-gradient(90deg,rgba(244,54,76,.10),rgba(132,212,95,.10));border:1px solid var(--line-soft);overflow:visible;margin-top:6px;}
+.meter .mid{position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;background:var(--soft);transform:translateX(-50%);}
+.meter .mid::after{content:"2.5 avg";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:var(--soft);white-space:nowrap;}
+.meter .mk{position:absolute;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--amaranth);box-shadow:0 0 16px var(--amaranth-glow);transition:left .35s cubic-bezier(.4,0,.2,1);}
+.meter .ends{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-family:var(--mono);font-size:10.5px;color:var(--soft);pointer-events:none;}
+.scorebig{font-family:var(--display);font-weight:600;font-size:34px;line-height:1;}
+
+/* progress bar (cost builder) */
+.progbar{height:14px;border-radius:100px;background:rgba(255,255,255,.06);overflow:hidden;border:1px solid var(--line-soft);}
+.progbar > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amaranth-deep),var(--amaranth),var(--amaranth-soft));transition:width .35s ease;}
+
+/* check list (recs / mission) */
+.checklist{display:grid;gap:7px;}
+.chk{display:flex;align-items:center;gap:11px;border:1px solid var(--line-soft);border-radius:9px;padding:9px 12px;transition:all .15s ease;cursor:pointer;background:rgba(255,255,255,.015);}
+.chk:hover{border-color:var(--line);background:rgba(244,54,76,.05);}
+.chk.on{border-color:var(--amaranth);background:rgba(244,54,76,.12);}
+.chk .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--soft);flex:none;display:grid;place-items:center;transition:all .15s ease;}
+.chk.on .box{background:var(--amaranth);border-color:var(--amaranth);}
+.chk .box svg{opacity:0;transition:opacity .15s;}
+.chk.on .box svg{opacity:1;}
+.chk .txt{flex:1;font-size:13.5px;color:var(--muted);line-height:1.35;}
+.chk.on .txt{color:var(--paper);}
+.chk .cost{font-family:var(--mono);font-size:12.5px;color:var(--soft);white-space:nowrap;}
+.chk.on .cost{color:var(--amaranth-soft);}
+
+/* SVG charts */
+.svgwrap{width:100%;display:flex;align-items:center;justify-content:center;min-width:0;}
+.svgwrap svg{width:100%;height:auto;max-height:430px;display:block;}
+.axline{stroke:rgba(255,255,255,.14);stroke-width:1;}
+.gridline{stroke:rgba(255,255,255,.06);stroke-width:1;}
+.axlabel{fill:var(--soft);font-family:var(--mono);font-size:11px;}
+.quad-fill-a{fill:rgba(244,54,76,.10);}
+.quad-label{fill:var(--soft);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;}
+.quad-label.hot{fill:var(--amaranth);}
+.bubble{cursor:pointer;transition:opacity .15s;}
+.bubble:hover{opacity:.85;}
+.bubble-txt{fill:var(--paper);font-family:var(--mono);font-size:11px;pointer-events:none;}
+
+/* tooltip */
+.vz-tip{position:fixed;pointer-events:none;background:#22090E;border:1px solid var(--amaranth);border-radius:8px;padding:8px 11px;font-family:var(--mono);font-size:12px;color:var(--paper);box-shadow:var(--shadow);display:none;z-index:60;max-width:240px;line-height:1.4;}
+
+/* readout box */
+.readout{border:1px dashed var(--line);border-radius:9px;padding:12px 14px;background:rgba(244,54,76,.05);}
+.readout .rk{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);}
+.readout .rv{font-family:var(--display);font-weight:600;font-size:27px;color:var(--paper);line-height:1.1;margin-top:3px;}
+.verdict{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;font-weight:600;border-radius:100px;padding:6px 14px;}
+.verdict.win{color:var(--ok);background:rgba(132,212,95,.12);border:1px solid rgba(132,212,95,.4);}
+.verdict.hot{color:var(--amaranth);background:rgba(244,54,76,.12);border:1px solid var(--line);}
+
+/* mission highlight */
+.mtext{font-size:15.5px;line-height:1.7;color:var(--muted);}
+.mtext .ph{border-bottom:2px solid transparent;transition:all .18s ease;border-radius:3px;padding:1px 2px;}
+.mtext .ph.lit{background:rgba(244,54,76,.22);color:var(--paper);border-bottom-color:var(--amaranth);}
+
+/* model diagram */
+.modelbox{border:1.5px solid var(--line-soft);border-radius:9px;padding:8px;text-align:center;background:rgba(255,255,255,.02);transition:all .3s ease;cursor:pointer;display:flex;flex-direction:column;justify-content:center;min-height:52px;}
+.modelbox .mb-t{font-family:var(--mono);font-size:11px;color:var(--soft);letter-spacing:.03em;}
+.modelbox .mb-n{font-size:12.5px;color:var(--muted);font-weight:500;margin-top:3px;line-height:1.2;}
+.modelbox.lit{border-color:var(--amaranth);background:rgba(244,54,76,.18);box-shadow:0 0 22px var(--amaranth-glow);transform:translateY(-2px);}
+.modelbox.lit .mb-n,.modelbox.lit .mb-t{color:var(--paper);}
+.stage-band{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:5px;border-radius:7px;color:var(--soft);border:1px solid var(--line-soft);transition:all .25s ease;}
+.stage-band.lit{color:#fff;background:var(--amaranth);border-color:var(--amaranth);}
+
+/* quiz */
+.quizcard{border:1px solid var(--line-soft);border-radius:11px;padding:16px;display:flex;flex-direction:column;gap:13px;}
+.quiz-q{font-size:17px;color:var(--paper);line-height:1.4;font-family:var(--display);font-weight:500;}
+.quiz-opts{display:flex;gap:9px;flex-wrap:wrap;}
+.quiz-opt{flex:1;min-width:110px;border:1px solid var(--line-soft);border-radius:9px;padding:11px;font-family:var(--mono);font-size:13.5px;color:var(--muted);text-align:center;transition:all .15s ease;}
+.quiz-opt:hover{border-color:var(--amaranth-soft);color:var(--paper);}
+.quiz-opt.correct{border-color:var(--ok);background:rgba(132,212,95,.15);color:var(--ok);}
+.quiz-opt.wrong{border-color:var(--amaranth);background:rgba(244,54,76,.12);color:var(--amaranth-soft);}
+.quiz-fb{font-size:13.5px;color:var(--muted);min-height:20px;line-height:1.4;}
+.quiz-fb b{color:var(--paper);}
+.quiz-score{font-family:var(--mono);font-size:12.5px;color:var(--soft);}
+
+/* SWOT builder */
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.swot-cell{border:1px solid var(--line-soft);border-radius:10px;padding:12px;cursor:pointer;transition:all .18s ease;min-height:84px;display:flex;flex-direction:column;gap:6px;}
+.swot-cell:hover{border-color:var(--amaranth);background:rgba(244,54,76,.06);}
+.swot-cell.lit{border-color:var(--amaranth);background:rgba(244,54,76,.13);box-shadow:0 0 18px var(--amaranth-glow);}
+.swot-cell .sc-h{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amaranth);font-weight:600;}
+.swot-cell .sc-d{font-size:12.5px;color:var(--muted);line-height:1.4;}
+
+/* hero */
+.hero{display:grid;grid-template-rows:auto 1fr auto;height:100%;padding:44px 54px;gap:16px;}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:18px;}
+.hero-mid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;min-height:0;}
+.hero-title{font-family:var(--display);font-weight:600;font-size:104px;line-height:.86;letter-spacing:-.02em;}
+.hero-title .l2{color:var(--amaranth);position:relative;display:inline-block;}
+.hero-title .l2::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.08em;background:var(--amaranth);transform:scaleX(0);transform-origin:left;animation:sweep 1.1s .35s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes sweep{to{transform:scaleX(1);}}
+.hero-sub{margin-top:20px;max-width:42ch;}
+.hero-sub .pt{display:flex;align-items:flex-start;gap:11px;color:var(--paper);font-size:17px;line-height:1.4;margin-bottom:8px;font-weight:500;}
+.hero-sub .pt span{color:var(--amaranth);font-family:var(--mono);}
+.hero-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:16px;}
+
+/* footer nav */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px clamp(18px,3vw,32px);border-top:1px solid var(--line);background:rgba(15,7,9,.72);backdrop-filter:blur(10px);}
+.nav-left{display:flex;align-items:center;gap:14px;min-width:0;}
+.brandmark{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;color:var(--soft);letter-spacing:.04em;white-space:nowrap;}
+.brandmark b{color:var(--amaranth);font-weight:600;}
+.seclinks{display:flex;gap:5px;flex-wrap:wrap;}
+.seclink{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);border:1px solid transparent;border-radius:100px;padding:4px 10px;transition:all .15s ease;}
+.seclink:hover{color:var(--paper);}
+.seclink.active{color:var(--amaranth);border-color:var(--line);background:rgba(244,54,76,.08);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.counter{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.04em;white-space:nowrap;}
+.counter b{color:var(--paper);}
+.navbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-soft);display:grid;place-items:center;transition:all .15s ease;}
+.navbtn:hover{border-color:var(--amaranth);background:rgba(244,54,76,.12);}
+.navbtn svg{stroke:var(--paper);}
+
+/* misc */
+.divider{height:1px;background:var(--line);margin:2px 0;}
+.flow-arrow{display:grid;place-items:center;color:var(--amaranth);font-size:20px;}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.kv .k{color:var(--muted);}
+.kv .v{font-family:var(--mono);color:var(--paper);font-weight:500;}
+.quote{font-family:var(--display);font-weight:500;font-size:26px;line-height:1.25;color:var(--paper);}
+.quote .mk{color:var(--amaranth);}
+.cite{font-family:var(--mono);font-size:12.5px;color:var(--soft);margin-top:10px;}
+.pill-list{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{border:1px solid var(--line-soft);border-radius:100px;padding:6px 13px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.02);}
+.pill b{color:var(--paper);}
+
+/* ---------- compact dense tools so each fits the fixed canvas ---------- */
+.mtx-row{padding:4px 8px !important;gap:8px !important;}
+.mtx-row .ratebtn{width:26px;height:26px;font-size:12px;border-radius:6px;}
+#ifeList,#efeList{grid-template-columns:1fr 1fr;gap:5px 14px;align-content:start;}
+#recsList{grid-template-columns:1fr 1fr;gap:6px 14px;}
+#cpmTable .ttable{font-size:12px;}
+#cpmTable .ttable th{padding:4px 7px;}
+#cpmTable .ttable td{padding:3px 7px;}
+#cpmTable .ttable tr.tot td{padding-top:5px;}
+#cpmTable .ratebtn{width:24px;height:24px;font-size:11px;border-radius:6px;}
+.chk{padding:6px 9px;}
+.chk .txt{font-size:12.5px;}
+
+/* responsive */
+@media (max-width:900px){
+  /* slides are a fixed 1280x720 canvas scaled to fit; only nav reflows */
+  .seclinks{display:none;}
+}
+@media (max-width:560px){
+  .brandmark span.hide-sm{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important;transition-duration:.08s !important;}
+  .hero-title .l2::after{transform:scaleX(1);animation:none;}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="topline"><div id="topfill"></div></div>
+  <div class="slides" id="slides">
+
+<!-- ============ SLIDE 1 · HERO ============ -->
+<section class="slide" data-sec="A">
+  <div class="hero" style="grid-row:1/3;">
+    <div class="hero-top">
+      <span class="kicker">MGMT 497 · Capstone Strategic Management</span>
+      <span class="tag">Live Demo Deck</span>
+    </div>
+    <div class="hero-mid">
+      <div>
+        <div class="hero-title">STRATEGIC<br><span class="l2">MANAGEMENT</span></div>
+        <div class="hero-sub">
+          <div class="pt"><span>01</span> The Nature of Strategic Management — <b>Chapter&nbsp;1</b></div>
+          <div class="pt"><span>02</span> Applied to a real firm — <b>Sanderson Farms</b></div>
+          <div class="pt"><span>03</span> Eleven tools you can run right in these slides</div>
+        </div>
+      </div>
+      <div class="svgwrap" aria-hidden="true">
+        <svg viewBox="0 0 360 430" role="img">
+          <defs>
+            <linearGradient id="nodeg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F4364C"/><stop offset="1" stop-color="#B11E33"/>
+            </linearGradient>
+            <path id="loopPath" d="M180 64 L180 150 M180 192 L180 278 M180 320 L180 360
+              M300 380 C338 360 338 96 300 70" fill="none"/>
+          </defs>
+          <!-- vertical flow line -->
+          <line x1="180" y1="64" x2="180" y2="362" stroke="rgba(244,54,76,.28)" stroke-width="2"/>
+          <!-- feedback loop -->
+          <path d="M180 396 C300 408 340 320 340 215 C340 110 300 36 200 40" fill="none" stroke="rgba(244,54,76,.45)" stroke-width="2" stroke-dasharray="5 5"/>
+          <text x="352" y="220" class="axlabel" transform="rotate(90 352 220)" text-anchor="middle" fill="#9A767C">FEEDBACK LOOP</text>
+          <!-- node 1 -->
+          <rect x="78" y="22" width="204" height="58" rx="10" fill="url(#nodeg)"/>
+          <text x="180" y="46" text-anchor="middle" fill="#fff" font-family="Space Grotesk" font-weight="600" font-size="17">FORMULATE</text>
+          <text x="180" y="66" text-anchor="middle" fill="rgba(255,255,255,.8)" font-family="IBM Plex Mono" font-size="10.5">vision · scan · choose strategy</text>
+          <!-- node 2 -->
+          <rect x="78" y="164" width="204" height="58" rx="10" fill="rgba(244,54,76,.16)" stroke="#F4364C" stroke-width="1.5"/>
+          <text x="180" y="188" text-anchor="middle" fill="#FBEEEF" font-family="Space Grotesk" font-weight="600" font-size="17">IMPLEMENT</text>
+          <text x="180" y="208" text-anchor="middle" fill="#CBA9AE" font-family="IBM Plex Mono" font-size="10.5">objectives · policies · resources</text>
+          <!-- node 3 -->
+          <rect x="78" y="334" width="204" height="58" rx="10" fill="rgba(244,54,76,.16)" stroke="#F4364C" stroke-width="1.5"/>
+          <text x="180" y="358" text-anchor="middle" fill="#FBEEEF" font-family="Space Grotesk" font-weight="600" font-size="17">EVALUATE</text>
+          <text x="180" y="378" text-anchor="middle" fill="#CBA9AE" font-family="IBM Plex Mono" font-size="10.5">review · measure · correct</text>
+          <!-- arrowheads -->
+          <path d="M174 158 L180 168 L186 158 Z" fill="#F4364C"/>
+          <path d="M174 328 L180 338 L186 328 Z" fill="#F4364C"/>
+          <!-- traveling pulse (pure SVG) -->
+          <circle r="6" fill="#fff" stroke="#F4364C" stroke-width="3">
+            <animateMotion dur="5.2s" repeatCount="indefinite"
+              path="M180 80 L180 164 M180 222 L180 334 M180 392 C300 404 338 320 338 215 C338 110 300 40 200 40"/>
+          </circle>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <span class="pill"><b>Chapter 1</b> · The Nature of Strategic Management</span>
+      <span class="pill"><b>Case</b> · Sanderson Farms 3-Year Plan</span>
+      <span class="pill mono">David · 17th Edition</span>
+      <span class="pill" style="border-color:var(--line);color:var(--amaranth-soft);">Use ← → or click ▸</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2 · ROADMAP ============ -->
+<section class="slide" data-sec="A">
+  <div class="shead">
+    <div><span class="kicker">How To Use This Deck</span><h1>Read the theory, then <span class="amar">run the tools</span> on a real company.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="three">
+      <div class="panel edge">
+        <div class="numhead"><span class="num">A</span><h3>The Framework</h3></div>
+        <p>Every concept from Chapter 1 — what strategic management <em>is</em>, the three stages, key terms, and why planning pays off.</p>
+        <div class="divider" style="margin:12px 0"></div>
+        <p class="mono" style="font-size:12.5px;color:var(--soft)">Slides 3 – 28</p>
+      </div>
+      <div class="panel edge-gold">
+        <div class="numhead"><span class="num" style="color:var(--gold);border-color:rgba(245,184,75,.3)">B</span><h3>The Application</h3></div>
+        <p>Sanderson Farms — a Fortune 1000 poultry producer. We rebuild its entire strategic plan: matrices, financials, and a final recommendation.</p>
+        <div class="divider" style="margin:12px 0"></div>
+        <p class="mono" style="font-size:12.5px;color:var(--soft)">Slides 29 – 46</p>
+      </div>
+      <div class="panel tint">
+        <div class="numhead"><span class="num">11</span><h3>The Software</h3></div>
+        <p>Built into the slides: SWOT, IFE/EFE, CPM, SPACE, BCG, QSPM, EPS-EBIT and more. <b class="amar">No coding.</b> Click, slide, and watch the numbers move.</p>
+        <div class="divider" style="margin:12px 0"></div>
+        <p class="mono" style="font-size:12.5px;color:var(--soft)">Look for the <span class="amar">●</span> live badge</p>
+      </div>
+    </div>
+    <div class="panel flush" style="border-style:dashed;">
+      <p style="text-align:center"><span class="howto" style="display:inline-flex">Every red dot you see is a working program. Nothing to install — it all runs the moment this page is open.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3 · LEARNING OBJECTIVES ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Chapter 1 · Learning Objectives</span><h1>What you'll be able to do.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <ul class="clean">
+        <li><b>1·1</b> Describe the strategic-management process</li>
+        <li><b>1·2</b> Discuss the three stages: formulation, implementation, evaluation</li>
+        <li><b>1·3</b> Explain why analysis <em>and</em> intuition both matter</li>
+        <li><b>1·4</b> Define and give examples of the key terms</li>
+        <li><b>1·5</b> Describe the benefits of strategic management</li>
+      </ul>
+      <ul class="clean">
+        <li><b>1·6</b> Explain why some firms skip strategic planning</li>
+        <li><b>1·7</b> Describe the pitfalls in doing strategic planning</li>
+        <li><b>1·8</b> Connect business strategy to military strategy</li>
+        <li><b>1·9</b> See how the course boosts employability</li>
+        <li class="muted-strong" style="color:var(--amaranth-soft)">▸ Then prove it on Sanderson Farms</li>
+      </ul>
+    </div>
+    <div class="panel tint">
+      <p class="lead"><span class="amar mono">"</span>Strategic management is the art and science of <b>formulating, implementing, and evaluating</b> cross-functional decisions that enable an organization to achieve its objectives.<span class="amar mono">"</span></p>
+      <p class="cite">— Fred R. David, the working definition for this entire course</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4 · WHAT IS STRATEGIC MANAGEMENT ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">LO 1.1 · Definition</span><h1>What is strategic management?</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="wide-left">
+      <div class="stack">
+        <div class="panel edge">
+          <h3>Art <span style="color:var(--soft)">+</span> Science</h3>
+          <p>It integrates <b>management, marketing, finance/accounting, production, and information systems</b> to achieve organizational success — distributing resources across products and regions to win a sustainable advantage over rivals.</p>
+        </div>
+        <div class="panel">
+          <h4>Decisions that decide survival</h4>
+          <p>What markets to enter, which to avoid, whose space to invade. Get these wrong and efficiency can't save you. Westinghouse Electric's ill-formed nuclear bet ended in bankruptcy and a 2018 acquisition.</p>
+        </div>
+      </div>
+      <div class="panel tint" style="display:flex;flex-direction:column;justify-content:center;gap:18px;">
+        <div class="stat"><span class="big amar">5</span><span class="lbl">Business functions integrated</span></div>
+        <div class="divider"></div>
+        <div class="stat"><span class="big">3</span><span class="lbl">Stages: formulate · implement · evaluate</span></div>
+        <div class="divider"></div>
+        <div class="stat"><span class="big">3</span><span class="lbl">Levels: corporate · division · function</span></div>
+      </div>
+    </div>
+    <div class="panel flush" style="border-style:dashed">
+      <p><b class="muted-strong">Uniqueness matters.</b> Apple runs every iPhone on its own OS; Rolex refuses cheaper lines to protect its name. Sustained advantage comes from tradeoffs — <span class="amar">deciding what <em>not</em> to do.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5 · STRATEGIC MANAGEMENT = PLANNING ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Terms &amp; History</span><h1>Strategic management <span class="amar">=</span> strategic planning.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <div class="panel">
+        <h3>Same idea, two worlds</h3>
+        <p><b>"Strategic management"</b> is the academic term; <b>"strategic planning"</b> is what the business world says. A strategic plan is, in essence, a company's <span class="amar">game plan.</span></p>
+        <p>Just as an athletic team needs a good game plan to win, a company needs one to compete. Margins are so slim there's little room for error.</p>
+      </div>
+      <div class="stack">
+        <div class="panel edge-gold">
+          <h4>Planning ≠ long-range planning</h4>
+          <p>Strategic planning <b>exploits and creates new opportunities</b> for tomorrow. Long-range planning just extrapolates today's trends forward.</p>
+        </div>
+        <div class="panel">
+          <h4>A short, bumpy history</h4>
+          <p class="mono" style="font-size:13px;line-height:1.7;color:var(--muted)"><span class="amar">1950s</span> term born → <span class="amar">'60s–'70s</span> obsession → <span class="amar">'80s</span> cast aside → <span class="amar">'90s</span> revival → <span class="amar">today</span> widely practiced.</p>
+        </div>
+      </div>
+    </div>
+    <div class="panel tint">
+      <p style="text-align:center;" class="lead">A strategic plan signals <b>commitment</b> to specific markets, policies, and operations — chosen over other, less desirable courses of action.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6 · INTERACTIVE · THE MODEL ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">LO 1.1 · The Comprehensive Model · Tool 01</span><h1>The strategic-management model, in motion.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="tool" id="modelTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>Interactive Model — Figure 1-1</h3></div>
+        <div class="btnrow">
+          <span class="howto">Press Play, or click any box</span>
+          <button class="btn" id="mdlStep">Step</button>
+          <button class="btn primary" id="mdlPlay">▶ Play the loop</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:stretch;" class="mdl-layout">
+        <div class="stack" style="gap:9px">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px">
+            <div class="stage-band" data-stage="0">Strategy Formulation</div>
+            <div class="stage-band" data-stage="1">Strategy Implementation</div>
+            <div class="stage-band" data-stage="2">Strategy Evaluation</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:7px">
+            <div class="modelbox" data-box="0" data-stage="0"><span class="mb-t">Ch 2</span><span class="mb-n">Vision &amp; Mission</span></div>
+            <div class="modelbox" data-box="1" data-stage="0"><span class="mb-t">Ch 3</span><span class="mb-n">External Audit</span></div>
+            <div class="modelbox" data-box="2" data-stage="0"><span class="mb-t">Ch 4</span><span class="mb-n">Internal Audit</span></div>
+            <div class="modelbox" data-box="3" data-stage="0"><span class="mb-t">Ch 5</span><span class="mb-n">Strategies in Action</span></div>
+            <div class="modelbox" data-box="4" data-stage="0"><span class="mb-t">Ch 6</span><span class="mb-n">Analysis &amp; Choice</span></div>
+            <div class="modelbox" data-box="5" data-stage="1"><span class="mb-t">Ch 7</span><span class="mb-n">Mgmt &amp; Marketing</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px">
+            <div class="modelbox" data-box="6" data-stage="1"><span class="mb-t">Ch 8</span><span class="mb-n">Finance &amp; Accounting</span></div>
+            <div class="modelbox" data-box="7" data-stage="2"><span class="mb-t">Ch 9</span><span class="mb-n">Evaluation &amp; Governance</span></div>
+          </div>
+          <div class="panel flush" style="border-style:dashed;padding:9px 13px;text-align:center;">
+            <p class="mono" style="font-size:12px;color:var(--soft)">↺ The <span class="amar">feedback loop</span> ties it all together — a change anywhere ripples everywhere. Strategy is a verb, not a noun.</p>
+          </div>
+        </div>
+        <div class="readout" id="mdlReadout" style="display:flex;flex-direction:column;justify-content:center;gap:8px;">
+          <span class="rk">Now showing</span>
+          <div class="rv" id="mdlTitle">Identify where you are</div>
+          <p id="mdlDesc">Click any chapter box to see what happens in that step — or press Play to watch a decision travel through formulation, implementation, and evaluation, then loop back.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 7 · THREE QUESTIONS ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Preparing A Strategic Plan</span><h1>Three questions drive everything.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="three">
+      <div class="panel edge" style="min-height:200px;display:flex;flex-direction:column;gap:12px;justify-content:center">
+        <span class="num" style="width:fit-content">01</span>
+        <h2 style="font-size:30px">Where are we now?</h2>
+        <p>Identify the existing vision, mission, objectives, and strategies. Every firm already has these — even if never written down.</p>
+      </div>
+      <div class="panel edge" style="min-height:200px;display:flex;flex-direction:column;gap:12px;justify-content:center">
+        <span class="num" style="width:fit-content">02</span>
+        <h2 style="font-size:30px">Where do we want to go?</h2>
+        <p>The answer depends heavily on where the firm has <em>been</em>. The present situation can preclude — or dictate — certain strategies.</p>
+      </div>
+      <div class="panel tint" style="min-height:200px;display:flex;flex-direction:column;gap:12px;justify-content:center">
+        <span class="num" style="width:fit-content">03</span>
+        <h2 style="font-size:30px">How do we get there?</h2>
+        <p>Choose and sequence strategies, then implement and evaluate them — continuously, never just once a year.</p>
+      </div>
+    </div>
+    <p style="text-align:center">The process is <b class="muted-strong">dynamic and continuous</b> — it never really ends.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8 · STAGES OVERVIEW ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">LO 1.2 · Three Stages</span><h1>Formulate. Implement. Evaluate.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="three">
+      <div class="panel" style="border-top:3px solid var(--amaranth)">
+        <div class="numhead"><span class="num">01</span><h3>Formulation</h3></div>
+        <ul class="clean" style="margin-top:6px">
+          <li>Develop vision &amp; mission</li>
+          <li>Identify external O &amp; T</li>
+          <li>Determine internal S &amp; W</li>
+          <li>Set long-term objectives</li>
+          <li><b>Choose strategies</b> to pursue</li>
+        </ul>
+      </div>
+      <div class="panel" style="border-top:3px solid var(--gold)">
+        <div class="numhead"><span class="num" style="color:var(--gold);border-color:rgba(245,184,75,.3)">02</span><h3>Implementation</h3></div>
+        <ul class="clean" style="margin-top:6px">
+          <li>Set annual objectives</li>
+          <li>Devise policies</li>
+          <li>Motivate employees</li>
+          <li>Allocate resources</li>
+          <li>The <b>"action stage"</b> — the hardest</li>
+        </ul>
+      </div>
+      <div class="panel" style="border-top:3px solid var(--teal)">
+        <div class="numhead"><span class="num" style="color:var(--teal);border-color:rgba(47,198,174,.3)">03</span><h3>Evaluation</h3></div>
+        <ul class="clean" style="margin-top:6px">
+          <li>Review external/internal factors</li>
+          <li>Measure performance</li>
+          <li>Take corrective action</li>
+          <li>Success today ≠ success tomorrow</li>
+          <li>Complacent firms <b>decline</b></li>
+        </ul>
+      </div>
+    </div>
+    <p style="text-align:center">Activities happen at three levels — <b class="muted-strong">corporate, divisional/SBU, and functional</b> — on a continual basis.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 9 · FORMULATION DEEP ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Stage 1 · Deeper</span><h1>Formulation commits the firm — for years.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="wide-right">
+      <div class="panel tint" style="display:flex;flex-direction:column;justify-content:center;gap:14px">
+        <div class="stat"><span class="big amar">5+</span><span class="lbl">Years strategies typically bind a firm</span></div>
+        <p>No firm has unlimited resources, so strategists must decide which alternatives benefit the firm <b>most</b>. Top managers have the best perspective — and the authority to commit resources.</p>
+      </div>
+      <div class="stack">
+        <div class="panel"><h4>What formulation decides</h4>
+          <div class="pill-list" style="margin-top:8px">
+            <span class="pill">New businesses to enter</span>
+            <span class="pill">Businesses to abandon</span>
+            <span class="pill">Expand or diversify?</span>
+            <span class="pill">Go international?</span>
+            <span class="pill">Merge / joint venture?</span>
+            <span class="pill">Avoid a hostile takeover</span>
+          </div>
+        </div>
+        <div class="panel edge"><p>Strategic decisions have <b class="muted-strong">major multifunctional consequences</b> and enduring effects. For better or worse, they determine long-term competitive advantage.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 10 · IMPLEMENTATION ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Stage 2 · The Action Stage</span><h1>Strategies formulated but not implemented serve <span class="amar">no purpose.</span></h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <div class="panel edge">
+        <h3>Mobilizing people</h3>
+        <p>Implementation means turning plans into action: establish annual objectives, devise policies, motivate employees, and allocate resources so strategies actually execute.</p>
+        <div class="divider" style="margin:12px 0"></div>
+        <p>It demands <b class="muted-strong">personal discipline, commitment, and sacrifice</b> — and rests on a manager's ability to motivate, which is more art than science.</p>
+      </div>
+      <div class="stack">
+        <div class="panel"><h4>It touches everyone</h4><p>Every division asks two questions: <em>"What must we do to implement our part?"</em> and <em>"How best can we get the job done?"</em></p></div>
+        <div class="panel tint"><p class="lead" style="text-align:center">Often considered the <b class="amar">most difficult stage</b> of strategic management.</p></div>
+      </div>
+    </div>
+    <div class="badge-row" style="justify-content:center">
+      <span class="pill"><b>Build</b> a supportive culture</span>
+      <span class="pill"><b>Create</b> structure</span>
+      <span class="pill"><b>Redirect</b> marketing</span>
+      <span class="pill"><b>Prepare</b> budgets</span>
+      <span class="pill"><b>Link</b> pay to performance</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 11 · EVALUATION ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Stage 3 · Knowing When It's Not Working</span><h1>Three fundamental evaluation activities.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="three">
+      <div class="panel edge"><span class="num" style="width:fit-content">01</span><h3 style="margin-top:10px">Review</h3><p>Re-examine the external and internal factors that are the basis for current strategies. They constantly change.</p></div>
+      <div class="panel edge"><span class="num" style="width:fit-content">02</span><h3 style="margin-top:10px">Measure</h3><p>Compare actual progress against expected results. Quantify performance so deviations are visible.</p></div>
+      <div class="panel edge"><span class="num" style="width:fit-content">03</span><h3 style="margin-top:10px">Correct</h3><p>Take corrective action. Make the changes needed to keep the firm positioned competitively.</p></div>
+    </div>
+    <div class="panel tint">
+      <p class="lead" style="text-align:center"><b class="amar">Success today is no guarantee of success tomorrow.</b> Success creates new and different problems — complacent organizations experience demise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 12 · ANALYSIS + INTUITION ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">LO 1.3 · Analysis + Intuition</span><h1>"In God we trust. All others bring data."</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <div class="panel">
+        <h3>Not an either/or</h3>
+        <p>The process organizes qualitative <em>and</em> quantitative information so good decisions get made under uncertainty. But it isn't a pure science with a neat one-two-three answer.</p>
+        <p>Managers at all levels <b class="muted-strong">inject intuition and judgment</b> into the analysis. The two complement each other.</p>
+      </div>
+      <div class="stack">
+        <div class="panel edge-gold"><p class="quote" style="font-size:20px"><span class="mk">"</span>I believe in intuition only if you discipline it.<span class="mk">"</span></p><p class="cite">— Peter Drucker</p></div>
+        <div class="panel edge"><p>Operating from the <em>"I've-already-made-up-my-mind-don't-bother-me-with-the-facts"</em> mode is not management by intuition — it is <b class="amar">management by ignorance.</b></p></div>
+      </div>
+    </div>
+    <p style="text-align:center">Einstein agreed: <em>"Imagination is more important than knowledge."</em> Will Durant built GM on intuitive flashes — but most firms aren't run by intuitive geniuses.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 13 · ADAPTING TO CHANGE ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Adapting To Change</span><h1>Be adept at adapting — or don't survive.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="wide-left">
+      <div class="stack">
+        <div class="panel"><p class="lead">"The only constant is change. Successful organizations effectively manage change, continuously adapting their strategies, systems, products, and cultures."</p><p class="cite">— Robert Waterman</p></div>
+        <div class="panel edge"><p>Online commerce is forcing hundreds of brick-and-mortar retailers to change or liquidate. Bebe closed all 168 stores to go online-only; Macy's and Target convert retail space to distribution.</p></div>
+      </div>
+      <div class="panel tint" style="display:flex;flex-direction:column;justify-content:center;gap:14px">
+        <span class="rk">Questions change forces firms to ask</span>
+        <ul class="clean" style="margin-top:4px">
+          <li>What business should we become?</li>
+          <li>Are we in the right field?</li>
+          <li>What new competitors are entering?</li>
+          <li>How are our customers changing?</li>
+          <li>Could new tech put us out of business?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 14 · INTERACTIVE · KEY-TERM MATCHER ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">LO 1.4 · Key Terms · Tool 02</span><h1>Quick check: is it a strength, a strategy, or an opportunity?</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="tool" id="quizTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>Concept Sorter</h3></div>
+        <div class="howto">Tap the answer you think is right — you get instant feedback</div>
+      </div>
+      <div class="quizcard">
+        <div class="quiz-q" id="quizQ">Loading…</div>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <div class="quiz-fb" id="quizFb">Internal factors live <em>inside</em> the firm and it can control them. External factors are out in the world. Strategies are the <em>actions</em> that connect the two.</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <span class="quiz-score" id="quizScore">Score 0 / 0</span>
+          <button class="btn primary" id="quizNext">Next question →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 15 · COMPETITIVE ADVANTAGE ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Key Term · The Whole Point</span><h1>Competitive advantage — and how to <span class="amar">keep</span> it.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="wide-right">
+      <div class="panel tint" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+        <h3>The definition</h3>
+        <p>Anything a firm does especially well versus rivals — or any resource rivals desire. Even <b>fewer fixed assets</b> can be an advantage: Apple owns almost no factories; Sony owns 57.</p>
+        <p class="cite">A firm can usually hold an advantage only briefly — rivals imitate and erode it.</p>
+      </div>
+      <div class="stack">
+        <h4 style="color:var(--paper)">Four ways to make it <span class="amar">sustained</span></h4>
+        <div class="panel edge"><p><b>1 · Adapt</b> continually to external trends and internal capabilities.</p></div>
+        <div class="panel edge"><p><b>2 · Formulate, implement, evaluate</b> strategies that capitalize on those factors.</p></div>
+        <div class="panel edge"><p><b>3 · Offer</b> products that are unique and not easily duplicated.</p></div>
+        <div class="panel edge"><p><b>4 · Accept tradeoffs</b> — decide what <em>not</em> to do. No firm can be everything to everybody.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 16 · STRATEGISTS ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Key Term · The People</span><h1>Strategists own the success — or the failure.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <div class="panel">
+        <h3>Many job titles, one role</h3>
+        <div class="pill-list" style="margin:8px 0 12px">
+          <span class="pill">CEO</span><span class="pill">Chief Strategy Officer</span><span class="pill">President</span><span class="pill">Owner</span><span class="pill">Chancellor</span><span class="pill">Dean</span><span class="pill">Entrepreneur</span>
+        </div>
+        <p>Anyone responsible for a unit, profit-and-loss, or a major piece of the business is a strategist. The <b class="muted-strong">CEO is the most visible and critical.</b></p>
+      </div>
+      <div class="stack">
+        <div class="panel edge-gold"><p class="quote" style="font-size:19px"><span class="mk">"</span>All strategists have to be chief learning officers… leadership is about being a role model.<span class="mk">"</span></p><p class="cite">— Jay Conger</p></div>
+        <div class="panel edge"><p><b class="muted-strong">Coaches are strategists too.</b> Lombardi turned an 11-loss Packers team into 3-time champions. A game plan wins or loses the contest.</p></div>
+      </div>
+    </div>
+    <p style="text-align:center">Strategists differ in values, ethics, risk appetite, and time horizon — and those differences shape every strategy chosen.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 17 · VISION & MISSION TERMS ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Key Term · The Starting Point</span><h1>Vision asks "what." Mission asks "why."</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <div class="panel edge" style="display:flex;flex-direction:column;gap:10px">
+        <span class="tag">Vision Statement</span>
+        <h2 style="font-size:28px">"What do we want to become?"</h2>
+        <p>Often the very first step in strategic planning — frequently a single sentence. It precedes even the mission.</p>
+      </div>
+      <div class="panel edge-gold" style="display:flex;flex-direction:column;gap:10px">
+        <span class="tag" style="color:var(--gold);border-color:rgba(245,184,75,.3)">Mission Statement</span>
+        <h2 style="font-size:28px">"What is our business?"</h2>
+        <p>An enduring statement of purpose that distinguishes one firm from similar firms and defines the scope of operations in product and market terms.</p>
+      </div>
+    </div>
+    <div class="panel tint">
+      <p style="text-align:center">A clear mission describes a firm's values and priorities and reminds every employee <b class="muted-strong">why the organization exists.</b> Next: build one, component by component. ▸</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 18 · INTERACTIVE · MISSION BUILDER ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Mission Components · Tool 03</span><h1>Anatomy of a complete mission statement.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="tool" id="missionTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>Mission X-Ray — Sanderson Farms (proposed)</h3></div>
+        <div class="btnrow"><span class="howto">Click a component to find it in the text</span><span class="live-badge" id="missCount">9 / 9 present</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:16px;" class="miss-layout">
+        <div class="panel flush" style="border:1px solid var(--line-soft)">
+          <p class="mtext" id="missText">
+            Sanderson Farms' mission is to provide <span class="ph" data-comp="7">high-quality, affordable</span> <span class="ph" data-comp="2">chicken products</span> to our customers in <span class="ph" data-comp="3">North America and around the world</span>. We believe customer satisfaction, both in <span class="ph" data-comp="1">households and in the food industry</span>, is paramount to our continued success. Our singularity of focus on poultry allows us to be industry leaders through perfecting the production of chicken, <span class="ph" data-comp="5">from birth to death</span>. Our utilization of <span class="ph" data-comp="4">state-of-the-art animal husbandry and production technology</span> is critical to operational efficiency. <span class="ph" data-comp="6">Our philosophy</span> of <span class="ph" data-comp="8">social and environmental responsibility</span> guides our operations, by prioritizing caring for <span class="ph" data-comp="9">our employees</span>, <span class="ph" data-comp="6b">our animals, and the environment</span>.
+          </p>
+        </div>
+        <div class="stack" style="gap:10px">
+          <div class="chips" id="missChips">
+            <span class="chip" data-comp="1">1 · Customers</span>
+            <span class="chip" data-comp="2">2 · Products</span>
+            <span class="chip" data-comp="3">3 · Markets</span>
+            <span class="chip" data-comp="4">4 · Technology</span>
+            <span class="chip" data-comp="5">5 · Survival &amp; Growth</span>
+            <span class="chip" data-comp="6">6 · Philosophy</span>
+            <span class="chip" data-comp="7">7 · Self-Concept</span>
+            <span class="chip" data-comp="8">8 · Public Image</span>
+            <span class="chip" data-comp="9">9 · Employees</span>
+          </div>
+          <div class="readout" id="missDef" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px">
+            <span class="rk">Component</span>
+            <div class="rv" id="missDefT" style="font-size:24px">Pick one to begin</div>
+            <p id="missDefD">A textbook mission covers nine ideas. Sanderson's proposed statement hits all nine — click each chip to see where it lives in the sentence.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 19 · EXTERNAL O & T ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Key Term · Looking Outward</span><h1>External opportunities &amp; threats.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="wide-left">
+      <div class="stack">
+        <div class="panel"><p>Economic, social, cultural, demographic, environmental, political, legal, governmental, technological, and competitive trends — <b class="muted-strong">largely beyond any one firm's control.</b> A rival's weakness can be your opportunity.</p></div>
+        <div class="panel edge"><p>The firm's job: formulate strategies to <span class="amar">take advantage of opportunities</span> and reduce the impact of threats. This scanning is called <em>environmental scanning</em> or industry analysis.</p></div>
+      </div>
+      <div class="panel tint" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+        <span class="rk">Quantify everything</span>
+        <p style="color:var(--soft)"><s>"Marketing is moving to the Internet"</s></p>
+        <p class="lead">"Online ad spending is rising <span class="amar">18% annually</span> and is ~44% of total US ad spend."</p>
+        <p class="cite">Dollars, numbers, percentages, and ratios let strategists weigh magnitude and act.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 20 · INTERNAL S & W ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Key Term · Looking Inward</span><h1>Internal strengths &amp; weaknesses.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <div class="panel">
+        <h3>Controllable activities</h3>
+        <p>Things the firm does especially well or poorly — across management, marketing, finance/accounting, production, and information systems. Determined <b class="muted-strong">relative to competitors.</b></p>
+        <p>Found by computing ratios, measuring performance, and comparing to past periods and industry averages.</p>
+      </div>
+      <div class="panel edge-gold">
+        <h3>Be divisional</h3>
+        <p>"Sam's Club revenue grew <span class="amar">11%</span>" beats "Walmart revenue grew 6%." Specificity lets strategies be targeted and resources allocated by product, region, or customer.</p>
+        <p class="cite">Strengths can also be elements of <em>being</em> — owning natural resources or a historic reputation for quality.</p>
+      </div>
+    </div>
+    <p style="text-align:center">High inventory turnover is a strength — unless your firm seeks to <em>never stock out.</em> Strengths and weaknesses are also relative to a firm's own objectives.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 21 · OBJECTIVES / STRATEGIES / POLICIES ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Key Terms · The Hierarchy</span><h1>Objectives → strategies → policies.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="four">
+      <div class="panel edge"><span class="tag">Long-Term</span><h4 style="margin:8px 0;color:var(--paper)">Objectives</h4><p style="font-size:13.5px">Specific results sought, &gt;1 year. Should be challenging, measurable, consistent, reasonable, clear.</p></div>
+      <div class="panel edge"><span class="tag">The Means</span><h4 style="margin:8px 0;color:var(--paper)">Strategies</h4><p style="font-size:13.5px">How objectives get achieved: expansion, diversification, acquisition, product development, market penetration, JV.</p></div>
+      <div class="panel edge"><span class="tag">Short-Term</span><h4 style="margin:8px 0;color:var(--paper)">Annual Objectives</h4><p style="font-size:13.5px">Milestones to reach long-term objectives. The basis for allocating resources each year.</p></div>
+      <div class="panel edge"><span class="tag">The Guides</span><h4 style="margin:8px 0;color:var(--paper)">Policies</h4><p style="font-size:13.5px">Guidelines, rules, procedures for recurring situations. IBM reversed a 30-year remote-work policy.</p></div>
+    </div>
+    <div class="panel tint">
+      <p style="text-align:center"><b class="muted-strong">Avoid vagueness.</b> Foot Locker targets "$500 revenue per square foot, 14% return on invested capital." Macy's says "grow sales profitably." One of these is a real objective.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 22 · INTERACTIVE · SWOT BUILDER ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">LO 1.4 · SWOT Analysis · Tool 04</span><h1>Match a factor inside to a force outside.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="tool" id="swotTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>SWOT Strategy Generator — Sanderson Farms</h3></div>
+        <div class="howto">Pick ONE internal factor and ONE external factor</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="swot-pick">
+        <div class="panel flush" style="border:1px solid var(--line-soft)">
+          <span class="tag">Internal — pick one</span>
+          <div class="stack" style="gap:7px;margin-top:10px" id="swotInternal">
+            <button class="btn ghost" data-itype="S" data-code="S2" style="justify-content:flex-start;text-align:left"><b class="ok">S</b>&nbsp; Production &amp; new Tyler, TX plant gains</button>
+            <button class="btn ghost" data-itype="S" data-code="S7" style="justify-content:flex-start;text-align:left"><b class="ok">S</b>&nbsp; 99% third-party welfare audit score</button>
+            <button class="btn ghost" data-itype="W" data-code="W7" style="justify-content:flex-start;text-align:left"><b class="amar">W</b>&nbsp; No free-range or organic offering</button>
+            <button class="btn ghost" data-itype="W" data-code="W6" style="justify-content:flex-start;text-align:left"><b class="amar">W</b>&nbsp; Food-service demand down (COVID)</button>
+          </div>
+        </div>
+        <div class="panel flush" style="border:1px solid var(--line-soft)">
+          <span class="tag">External — pick one</span>
+          <div class="stack" style="gap:7px;margin-top:10px" id="swotExternal">
+            <button class="btn ghost" data-etype="O" data-code="O3" style="justify-content:flex-start;text-align:left"><b class="gold">O</b>&nbsp; China reopens, tariff-free imports</button>
+            <button class="btn ghost" data-etype="O" data-code="O1" style="justify-content:flex-start;text-align:left"><b class="gold">O</b>&nbsp; US poultry consumption rising</button>
+            <button class="btn ghost" data-etype="T" data-code="T4" style="justify-content:flex-start;text-align:left"><b class="teal">T</b>&nbsp; 85% of indie restaurants may close</button>
+            <button class="btn ghost" data-etype="T" data-code="T7" style="justify-content:flex-start;text-align:left"><b class="teal">T</b>&nbsp; Free-range demand up 19%</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:14px;align-items:stretch" class="swot-out">
+        <div class="swot-grid" style="align-content:start">
+          <div class="swot-cell" data-quad="SO"><span class="sc-h">SO</span><span class="sc-d">Use strengths to seize opportunities</span></div>
+          <div class="swot-cell" data-quad="WO"><span class="sc-h">WO</span><span class="sc-d">Fix weaknesses by seizing opportunities</span></div>
+          <div class="swot-cell" data-quad="ST"><span class="sc-h">ST</span><span class="sc-d">Use strengths to dodge threats</span></div>
+          <div class="swot-cell" data-quad="WT"><span class="sc-h">WT</span><span class="sc-d">Defensive — minimize both</span></div>
+        </div>
+        <div class="readout" id="swotReadout" style="display:flex;flex-direction:column;justify-content:center;gap:8px">
+          <span class="rk" id="swotType">Awaiting your two picks…</span>
+          <div class="rv" id="swotStrat" style="font-size:23px">Choose a factor from each column to generate a real strategy.</div>
+          <p id="swotCodes" class="mono" style="color:var(--soft)"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 23 · BENEFITS ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">LO 1.5 · Why Bother</span><h1>Strategic management pays — twice.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <div class="panel edge"><h3>Financial benefits</h3><p>Firms using strategic-management concepts show significant improvement in <b class="muted-strong">sales, profitability, and productivity.</b> High performers make better-anticipated decisions; low performers fight fires and overestimate their own strengths.</p><p class="cite">100,000+ US businesses fail each year — planning tools yield real financial benefit.</p></div>
+      <div class="panel edge-gold"><h3>Non-financial benefits</h3><ul class="clean" style="margin-top:6px"><li>Heightened awareness of threats</li><li>Better grasp of rivals' strategies</li><li>Higher employee productivity</li><li>Less resistance to change</li><li>Clear performance–reward links</li></ul></div>
+    </div>
+    <div class="panel tint">
+      <p style="text-align:center;" class="lead">The real prize is the <b class="amar">process</b>, not the document. Enhanced communication → deeper understanding → greater commitment → everyone on a mission. <em>"Plans are less important than planning."</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 24 · WHY NOT / PITFALLS ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">LO 1.6 &amp; 1.7 · Excuses &amp; Traps</span><h1>Why firms skip it — and how it goes wrong.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <div class="panel">
+        <h3>Excuses for not planning</h3>
+        <ul class="clean" style="margin-top:6px">
+          <li>Too busy "firefighting" to plan ahead</li>
+          <li>No reward for planning, no punishment for skipping it</li>
+          <li>"It's a waste of time — nothing gets made"</li>
+          <li>Content with current success</li>
+          <li>Overconfidence, or a prior bad experience</li>
+        </ul>
+      </div>
+      <div class="panel edge">
+        <h3>Pitfalls to avoid</h3>
+        <ul class="clean" style="margin-top:6px">
+          <li>Planning only to satisfy regulators</li>
+          <li>Top managers not actively supporting it</li>
+          <li>Not communicating the plan — staff work in the dark</li>
+          <li>Delegating to a "planner" instead of involving managers</li>
+          <li>Being so formal that creativity is stifled</li>
+        </ul>
+      </div>
+    </div>
+    <p style="text-align:center">Academic research: groups make better decisions than individuals about <b class="amar">80%</b> of the time.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 25 · MILITARY ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">LO 1.8 · Business ⇄ War</span><h1>Strategy was born on the battlefield.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="wide-right">
+      <div class="panel tint" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+        <p class="quote"><span class="mk">"</span>Know your enemy and know yourself, and in a hundred battles you will never be defeated.<span class="mk">"</span></p>
+        <p class="cite">— Sun Tzu, <em>The Art of War</em></p>
+        <p>Strategos = the army (stratos) + to lead (agos). Objectives, mission, strengths, and weaknesses were battlefield terms first.</p>
+      </div>
+      <div class="stack">
+        <div class="panel edge"><h4>The key difference</h4><p>Military strategy assumes <b class="amar">conflict</b> — usually one winner. Business strategy assumes <b class="muted-strong">competition</b> — often multiple winners. You needn't confront McDonald's head-on to win in burgers.</p></div>
+        <div class="panel edge-gold"><p><em>"Greater is an army of sheep led by a lion, than an army of lions led by a sheep."</em> — Alexander the Great. Superior strategy can overcome superior numbers.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 26 · EMPLOYABILITY ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">LO 1.9 · Why This Course</span><h1>What you actually walk away able to do.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="three">
+      <div class="panel"><h4 style="color:var(--paper)">Build &amp; analyze</h4><div class="pill-list" style="margin-top:8px"><span class="pill">3-year strategic plan</span><span class="pill">External &amp; internal audit</span><span class="pill">SWOT strategies</span></div></div>
+      <div class="panel"><h4 style="color:var(--paper)">Use the matrices</h4><div class="pill-list" style="margin-top:8px"><span class="pill">BCG &amp; IE</span><span class="pill">QSPM</span><span class="pill">Perceptual maps</span><span class="pill">SPACE</span></div></div>
+      <div class="panel"><h4 style="color:var(--paper)">Run the finance</h4><div class="pill-list" style="margin-top:8px"><span class="pill">Firm valuation</span><span class="pill">EPS-EBIT</span><span class="pill">Projected statements</span><span class="pill">Excel template</span></div></div>
+    </div>
+    <div class="panel tint">
+      <p style="text-align:center">Six broad skills the text builds: <b class="muted-strong">critical thinking · collaboration · knowledge application · ethics &amp; social responsibility · information technology · data literacy.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 27 · IMPLICATIONS ============ -->
+<section class="slide" data-sec="B">
+  <div class="shead">
+    <div><span class="kicker">Implications · Tying It Together</span><h1>"Choosing what <span class="amar">not</span> to do."</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <div class="panel edge"><h3>For strategists</h3><p>To gain and sustain advantage, create a clear vision and mission, then systematically formulate, implement, and evaluate. Consistent success rarely happens by chance — it follows careful planning and diligent, intelligent work.</p></div>
+      <div class="panel edge-gold"><h3>For students</h3><p>From your first slide, emphasize where the firm has competitive advantages and disadvantages — and how to <b class="muted-strong">sustain, grow, or overcome them.</b> Be prescriptive and forward-looking, never merely descriptive.</p></div>
+    </div>
+    <div class="panel tint">
+      <p style="text-align:center" class="lead">Now we put the whole framework to work on one company. ▸ <span class="amar">Sanderson Farms.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 28 · SECTION TRANSITION ============ -->
+<section class="slide" data-sec="C">
+  <div class="hero" style="grid-row:1/3">
+    <div class="hero-top"><span class="kicker">Part B · The Application</span><span class="tag">Assignment 1 Case</span></div>
+    <div class="hero-mid">
+      <div>
+        <span class="num" style="width:fit-content;font-size:15px;margin-bottom:16px">CASE</span>
+        <div class="hero-title" style="font-size:96px">SANDERSON<br><span class="l2">FARMS</span></div>
+        <p class="hero-sub" style="max-width:46ch"><b class="muted-strong">"Good, Honest Chicken."</b> A complete three-year strategic plan — rebuilt as software you can run, matrix by matrix.</p>
+      </div>
+      <div class="stack">
+        <div class="panel tint"><div class="stat"><span class="big amar">#3</span><span class="lbl">US poultry producer</span></div></div>
+        <div class="panel"><div class="stat"><span class="big">15,000+</span><span class="lbl">Employees · 5 states · 17 cities</span></div></div>
+        <div class="panel"><div class="stat"><span class="big mono">SAFM</span><span class="lbl">NASDAQ · Fortune 1000</span></div></div>
+      </div>
+    </div>
+    <div class="hero-foot"><span class="pill"><b>Founded</b> 1947 · Laurel, Mississippi</span><span class="pill"><b>Vertically integrated</b> poultry processing</span><span class="pill mono">9 tools ahead ●</span></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 29 · COMPANY PROFILE ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Where Are We Now? · The Firm</span><h1>A small-town feed store that became a giant.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="wide-left">
+      <div class="stack">
+        <div class="panel"><p class="lead">Founded in <b>1947</b> in Laurel, Mississippi, Sanderson Farms is a fully <b class="muted-strong">vertically-integrated</b> poultry company — production, processing, marketing, and distribution of fresh and frozen chicken under one roof.</p></div>
+        <div class="panel edge"><p>Incorporated 1955, IPO in 1987. Common shares trade on NASDAQ as <span class="amar mono">SAFM</span>. The company maximizes stockholder value by being a successful producer and marketer of high-quality food and providing superior service to the food industry.</p></div>
+      </div>
+      <div class="panel tint" style="display:flex;flex-direction:column;justify-content:center;gap:14px">
+        <div class="stat"><span class="big amar">3rd</span><span class="lbl">Largest US poultry producer</span></div>
+        <div class="divider"></div>
+        <div class="stat"><span class="big">15,000+</span><span class="lbl">Employees across 5 states, 17 cities</span></div>
+        <div class="divider"></div>
+        <div class="stat"><span class="big mono">F1000</span><span class="lbl">Fortune 1000 company</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 30 · VISION & MISSION COMPARE ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Vision &amp; Mission · Current vs Proposed</span><h1>Sharpening the statements.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <div class="stack">
+        <span class="tag">Vision</span>
+        <div class="panel" style="border-left:3px solid var(--soft)"><h4>Current</h4><p>"It is not our intent to simply be larger. Our vision is to be special, successful, and at the very top of our industry." <span class="cite">— Joe Frank Sanderson, Jr.</span></p></div>
+        <div class="panel edge"><h4 style="color:var(--amaranth-soft)">Proposed</h4><p>"We strive to produce the highest quality, conveniently packaged chicken products that our customers can gladly serve to their friends and family, today and tomorrow."</p></div>
+      </div>
+      <div class="stack">
+        <span class="tag">Mission</span>
+        <div class="panel" style="border-left:3px solid var(--soft)"><h4>Current</h4><p>Committed to a "fresh approach" companywide — still adhering to the hometown values of honesty, integrity, and innovation set when the family founded the company in 1947.</p></div>
+        <div class="panel edge"><h4 style="color:var(--amaranth-soft)">Proposed</h4><p>A 102-word statement engineered to hit all <b class="muted-strong">nine</b> mission components — customers, products, markets, technology, growth, philosophy, self-concept, public image, and employees. <span class="cite">(See Tool 03)</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 31 · INTERACTIVE · CPM ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Competitive Advantage · Tool 05</span><h1>Sanderson vs Tyson vs Pilgrim's Pride.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="tool" id="cpmTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>Competitive Profile Matrix</h3></div>
+        <div class="btnrow"><span class="howto">Click a rating number (1–4) to change it</span><button class="btn" id="cpmReset">Reset to case</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.35fr .65fr;gap:16px" class="cpm-layout">
+        <div style="overflow-x:auto"><div id="cpmTable"></div></div>
+        <div class="stack" style="gap:12px">
+          <div class="svgwrap"><svg id="cpmBars" viewBox="0 0 300 210" role="img"></svg></div>
+          <div id="cpmVerdict" class="readout" style="text-align:center"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 32 · FINANCIAL SNAPSHOT ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">The Numbers · FY2018 → FY2019</span><h1>Financial snapshot.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="four">
+      <div class="panel"><div class="stat"><span class="lbl">Revenues</span><span class="big">$3.44B</span><span class="delta-up">▲ 6%</span></div></div>
+      <div class="panel"><div class="stat"><span class="lbl">EBIT</span><span class="big">$68.0M</span><span class="delta-up">▲ 129%</span></div></div>
+      <div class="panel"><div class="stat"><span class="lbl">Net Income</span><span class="big">$53.3M</span><span class="delta-dn">▼ 13%</span></div></div>
+      <div class="panel"><div class="stat"><span class="lbl">Total Assets</span><span class="big">$1.77B</span><span class="delta-up">▲ 7%</span></div></div>
+    </div>
+    <div class="two">
+      <div class="panel edge"><p>Like other agricultural industries, poultry carries <b class="muted-strong">earnings volatility</b> — weather, commodity prices, and other uncontrollables. But demand is fairly consistent, and chicken has grown steadily since the 1980s.</p></div>
+      <div class="panel edge-gold"><p>Liabilities jumped <span class="amar">31%</span> as the firm took on its first long-term debt ($55M). Equity still funds the vast majority of the balance sheet — a notably <b class="muted-strong">low-leverage</b> firm.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 33 · INTERACTIVE · RATIO EXPLORER ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Internal Audit · Tool 06</span><h1>What the ratios are telling us.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="tool" id="ratioTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>Financial Ratio Explorer</h3></div>
+        <div class="seg" id="ratioTabs">
+          <button class="btnseg active" data-cat="liquidity">Liquidity</button>
+          <button class="btnseg" data-cat="leverage">Leverage</button>
+          <button class="btnseg" data-cat="activity">Activity</button>
+          <button class="btnseg" data-cat="profit">Profitability</button>
+        </div>
+      </div>
+      <div id="ratioBody" style="display:grid;gap:11px"></div>
+      <p class="howto" style="margin-top:2px">Switch tabs to compare 2018, 2019, and the projected 2020–22 values — each with a plain-English read.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 34 · INTERACTIVE · IFE ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Internal Audit · Tool 07</span><h1>Internal Factor Evaluation — the IFE Matrix.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="tool" id="ifeTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>IFE Matrix — score Sanderson's strengths &amp; weaknesses</h3></div>
+        <div class="btnrow"><span class="howto">Tap ratings 1–4 · watch the total move</span><button class="btn" id="ifeReset">Reset to case</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.5fr .5fr;gap:16px" class="mtx-layout">
+        <div id="ifeList"></div>
+        <div class="stack" style="gap:12px;align-content:start">
+          <div class="readout" style="text-align:center">
+            <span class="rk">Total weighted score</span>
+            <div class="scorebig amar" id="ifeScore">2.38</div>
+          </div>
+          <div class="meter"><div class="mid"></div><div class="mk" id="ifeMk"></div><div class="ends"><span>1.0</span><span>4.0</span></div></div>
+          <div id="ifeVerdict" style="text-align:center"></div>
+          <p class="cite" style="text-align:center">Rating: 4 = major strength · 1 = major weakness</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 35 · INTERACTIVE · EFE ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">External Audit · Tool 08</span><h1>External Factor Evaluation — the EFE Matrix.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="tool" id="efeTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>EFE Matrix — how well does the firm respond to its world?</h3></div>
+        <div class="btnrow"><span class="howto">Tap ratings 1–4 · watch the total move</span><button class="btn" id="efeReset">Reset to case</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.5fr .5fr;gap:16px" class="mtx-layout">
+        <div id="efeList"></div>
+        <div class="stack" style="gap:12px;align-content:start">
+          <div class="readout" style="text-align:center">
+            <span class="rk">Total weighted score</span>
+            <div class="scorebig amar" id="efeScore">2.52</div>
+          </div>
+          <div class="meter"><div class="mid"></div><div class="mk" id="efeMk"></div><div class="ends"><span>1.0</span><span>4.0</span></div></div>
+          <div id="efeVerdict" style="text-align:center"></div>
+          <p class="cite" style="text-align:center">Rating: 4 = superior response · 1 = poor response</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 36 · SWOT STRATEGIES ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">SWOT → Strategies Generated</span><h1>Sixteen candidate moves.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="four">
+      <div class="panel" style="border-top:3px solid var(--ok)"><span class="tag" style="color:var(--ok);border-color:rgba(132,212,95,.3)">SO</span><ul class="clean" style="margin-top:8px"><li>Grow China exports 25% in a year</li><li>Ads for the "no antibiotics" policy</li><li>Grow Mexico exports 50%</li><li>$500 sign-on bonus for recruits</li></ul></div>
+      <div class="panel" style="border-top:3px solid var(--gold)"><span class="tag" style="color:var(--gold);border-color:rgba(245,184,75,.3)">WO</span><ul class="clean" style="margin-top:8px"><li>Pamphlet on COVID resilience</li><li>Hire a marketing director</li><li>Shift 5% fresh-pack to frozen</li><li>40% more school-district contracts</li></ul></div>
+      <div class="panel" style="border-top:3px solid var(--teal)"><span class="tag" style="color:var(--teal);border-color:rgba(47,198,174,.3)">ST</span><ul class="clean" style="margin-top:8px"><li>Shift 50% food-service to exports</li><li>⅓ of farmers → free-range</li><li>Animal-welfare label on packaging</li><li>Restaurant contest: free chicken</li></ul></div>
+      <div class="panel" style="border-top:3px solid var(--amaranth)"><span class="tag">WT</span><ul class="clean" style="margin-top:8px"><li>Incentivize 10% organic production</li><li>Acquire Beyond Meat, Inc.</li><li>PR campaign to improve image</li><li>Recruit 250 free-range producers</li></ul></div>
+    </div>
+    <p style="text-align:center">The next tools rank these — SPACE, BCG, IE, then QSPM picks the <b class="amar">two winners.</b></p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 37 · INTERACTIVE · SPACE ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Strategy Choice · Tool 09</span><h1>The SPACE Matrix — which posture?</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="tool" id="spaceTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>Strategic Position &amp; Action Evaluation</h3></div>
+        <div class="btnrow"><span class="howto">Drag the four sliders · the arrow &amp; verdict update live</span><button class="btn" id="spaceReset">Reset to case</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr .9fr;gap:18px" class="space-layout">
+        <div class="svgwrap"><svg id="spaceChart" viewBox="0 0 320 320" role="img"></svg></div>
+        <div class="stack" style="gap:14px;align-content:center">
+          <div class="slider-row"><label>Financial Position <span class="ok">(FP +)</span></label><input type="range" id="spFP" min="1" max="6" step="0.1" value="4.2"><span class="val" id="spFPv">+4.2</span></div>
+          <div class="slider-row"><label>Industry Position <span class="ok">(IP +)</span></label><input type="range" id="spIP" min="1" max="6" step="0.1" value="3.2"><span class="val" id="spIPv">+3.2</span></div>
+          <div class="slider-row"><label>Stability Position <span class="amar">(SP −)</span></label><input type="range" id="spSP" min="-6" max="-1" step="0.1" value="-3.8"><span class="val" id="spSPv">−3.8</span></div>
+          <div class="slider-row"><label>Competitive Pos. <span class="amar">(CP −)</span></label><input type="range" id="spCP" min="-6" max="-1" step="0.1" value="-2.8"><span class="val" id="spCPv">−2.8</span></div>
+          <div class="readout" style="text-align:center">
+            <span class="rk">Directional vector → posture</span>
+            <div class="rv" id="spaceVerdict">AGGRESSIVE</div>
+            <p class="mono" id="spaceVec" style="color:var(--soft)">x = +0.40 · y = +0.40</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 38 · INTERACTIVE · BCG ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Portfolio · Tool 10</span><h1>The BCG Matrix — divisions by region.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="tool" id="bcgTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>Boston Consulting Group Matrix</h3></div>
+        <div class="howto">Hover or tap a bubble for that division's numbers</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:18px" class="bcg-layout">
+        <div class="svgwrap"><svg id="bcgChart" viewBox="0 0 360 320" role="img"></svg></div>
+        <div class="stack" style="gap:12px;align-content:center">
+          <div class="readout" id="bcgReadout">
+            <span class="rk">Division</span>
+            <div class="rv" id="bcgName" style="font-size:24px">Hover a bubble</div>
+            <p id="bcgDesc">Bubble size = division revenue. Mexico is the lone <span class="gold">Star</span>; the US and Central Asia sit in <span class="amar">Question Marks</span>; Other Exports is a <span class="teal">Dog</span>.</p>
+          </div>
+          <div class="badge-row">
+            <span class="pill"><b class="gold">●</b> Star = Mexico</span>
+            <span class="pill"><b class="amar">●</b> ? = US, C. Asia</span>
+            <span class="pill"><b class="teal">●</b> Dog = Other</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 39 · IE MATRIX ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Portfolio · The Product View</span><h1>The Internal-External (IE) Matrix.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="wide-left">
+      <div class="svgwrap"><svg viewBox="0 0 360 250" role="img">
+        <rect x="50" y="10" width="290" height="200" fill="none" stroke="rgba(255,255,255,.12)"/>
+        <line x1="146" y1="10" x2="146" y2="210" class="gridline"/><line x1="243" y1="10" x2="243" y2="210" class="gridline"/>
+        <line x1="50" y1="76" x2="340" y2="76" class="gridline"/><line x1="50" y1="143" x2="340" y2="143" class="gridline"/>
+        <text x="195" y="232" text-anchor="middle" class="axlabel">IFE total weighted score (Strong → Weak)</text>
+        <text x="28" y="115" text-anchor="middle" class="axlabel" transform="rotate(-90 28 115)">EFE score</text>
+        <!-- bubbles: x = IFE (4 left → 1 right), y = EFE (4 top → 1 bottom) -->
+        <circle cx="92" cy="58" r="22" fill="rgba(244,54,76,.55)"/><text x="92" y="61" text-anchor="middle" class="bubble-txt">Vacuum</text>
+        <circle cx="118" cy="70" r="19" fill="rgba(245,184,75,.55)"/><text x="118" y="73" text-anchor="middle" class="bubble-txt">Chill</text>
+        <circle cx="205" cy="108" r="13" fill="rgba(47,198,174,.55)"/><text x="205" y="111" text-anchor="middle" class="bubble-txt">Bulk</text>
+        <circle cx="232" cy="150" r="9" fill="rgba(185,140,255,.55)"/><text x="232" y="135" text-anchor="middle" class="bubble-txt">Prep</text>
+        <circle cx="222" cy="140" r="10" fill="rgba(255,114,138,.55)"/><text x="222" y="170" text-anchor="middle" class="bubble-txt">Frozen</text>
+      </svg></div>
+      <div class="stack">
+        <div class="panel edge"><h4>Strongest segments</h4><p><b class="muted-strong">Fresh vacuum-sealed &amp; fresh chill-packed</b> chicken — strong internal and external positioning, and most of the revenue ($1.32B + $1.13B).</p></div>
+        <div class="panel"><p>Weakest: bulk-packed, minimally-prepared, and frozen — sold to institutions and food service that demand a <span class="amar">lower price.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 40 · INTERACTIVE · PERCEPTUAL MAP ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Positioning · Tool 11</span><h1>Perceptual map — price vs variety.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="tool" id="percTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>Competitive Positioning Map</h3></div>
+        <div class="howto">Hover a firm to read its position</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:18px" class="perc-layout">
+        <div class="svgwrap"><svg id="percChart" viewBox="0 0 340 300" role="img"></svg></div>
+        <div class="stack" style="gap:12px;align-content:center">
+          <div class="readout" id="percReadout">
+            <span class="rk">Firm</span>
+            <div class="rv" id="percName" style="font-size:24px">Hover a point</div>
+            <p id="percDesc">Sanderson does one thing well: high-quality chicken at a relatively low price with narrow variety. Rivals diversified and command higher prices on name recognition.</p>
+          </div>
+          <div class="panel edge"><p style="font-size:13.5px"><b class="muted-strong">Recommendation:</b> don't chase diversification — rivals did, without greater financial benefit. Lift brand awareness instead.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 41 · QSPM ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Strategy Choice · The Decider</span><h1>QSPM picks the two finalists.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <div class="panel" style="border:1px solid rgba(132,212,95,.4);background:linear-gradient(160deg,rgba(132,212,95,.08),transparent)">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="verdict win">★ MORE ATTRACTIVE</span><span class="scorebig ok">3.13</span></div>
+        <h3 style="margin-top:12px">Grow China exports +25% in one year</h3>
+        <p>China reopened tariff-free in Nov 2019; African Swine Fever gutted its pork supply. Minimal cost (~250 containers, $250K) to fill an $11M protein gap.</p>
+        <div class="progbar" style="margin-top:12px"><span style="width:78%;background:linear-gradient(90deg,#4f9e3a,var(--ok))"></span></div>
+      </div>
+      <div class="panel" style="border:1px solid var(--line-soft)">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="verdict hot">RUNNER-UP</span><span class="scorebig">2.01</span></div>
+        <h3 style="margin-top:12px">Transition ⅓ of farmers to free-range</h3>
+        <p>Answers a real weakness — consumers want humane, free-range meat. But modifying ~2,072 chicken houses at $30K each is a heavy $62M commitment.</p>
+        <div class="progbar" style="margin-top:12px"><span style="width:50%"></span></div>
+      </div>
+    </div>
+    <p style="text-align:center">Same factors, scored by <em>attractiveness</em> to each strategy. China wins on cost — but Sanderson pursues <b class="amar">both</b> over three years.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 42 · INTERACTIVE · RECOMMENDATIONS ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">The Plan · Tool 12</span><h1>Build the three-year recommendation package.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="tool" id="recsTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>Recommendation Cost Builder</h3></div>
+        <div class="btnrow"><span class="howto">Toggle moves on/off · total updates instantly</span><button class="btn" id="recsAll">Select the full plan</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.5fr .5fr;gap:16px" class="recs-layout">
+        <div id="recsList" class="checklist"></div>
+        <div class="stack" style="gap:12px;align-content:start">
+          <div class="readout" style="text-align:center">
+            <span class="rk">Total 3-year investment</span>
+            <div class="scorebig amar" id="recsTotal">$0</div>
+          </div>
+          <div class="progbar"><span id="recsBar"></span></div>
+          <p class="cite" style="text-align:center"><span id="recsCount">0</span> of 10 moves · full plan = <b class="amar">$91.4M</b></p>
+          <div class="panel flush" style="border-style:dashed;padding:10px"><p style="font-size:12.5px;text-align:center">★ The two <span class="ok">QSPM winners</span> carry most of the cost — China exports + free-range conversion.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 43 · INTERACTIVE · EPS-EBIT ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Financing · Tool 13</span><h1>Pay for it with debt — or stock?</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content">
+    <div class="tool" id="epsTool">
+      <div class="tool-head">
+        <div class="tool-title"><span class="dot"></span><h3>EPS-EBIT Analysis — financing the $91.4M</h3></div>
+        <div class="seg" id="epsSeg">
+          <button class="btnseg active" data-mode="debt">100% Debt</button>
+          <button class="btnseg" data-mode="half">50 / 50</button>
+          <button class="btnseg" data-mode="stock">100% Stock</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:18px" class="eps-layout">
+        <div class="svgwrap"><svg id="epsChart" viewBox="0 0 360 260" role="img"></svg></div>
+        <div class="stack" style="gap:14px;align-content:center">
+          <div class="slider-row"><label>Expected EBIT</label><input type="range" id="epsEbit" min="20" max="80" step="1" value="50"><span class="val" id="epsEbitV">$50M</span></div>
+          <div class="readout" style="text-align:center">
+            <span class="rk">Earnings per share at this EBIT</span>
+            <div class="scorebig amar" id="epsOut">$1.73</div>
+            <p class="mono" id="epsNote" style="color:var(--soft)">100% Debt financing</p>
+          </div>
+          <div class="panel flush" style="border-style:dashed;padding:10px"><p style="font-size:12.5px;text-align:center">Interest rates are low and Sanderson barely uses debt (D/E &lt; 0.5). <b class="amar">Debt wins</b> — slightly higher EPS without real risk.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 44 · ORG CHART ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Implementation · Structure</span><h1>Restructuring the C-suite.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="two">
+      <div class="panel">
+        <h4 style="color:var(--soft)">Current — too consolidated</h4>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:12px">
+          <div class="modelbox" style="width:120px;cursor:default;background:rgba(255,255,255,.05)"><span class="mb-n">CEO</span></div>
+          <div style="width:2px;height:14px;background:var(--line)"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            <div class="modelbox" style="cursor:default"><span class="mb-n" style="font-size:11px">COO / President</span></div>
+            <div class="modelbox" style="cursor:default"><span class="mb-n" style="font-size:11px">CFO/CLO/Treasurer</span></div>
+            <div class="modelbox" style="cursor:default"><span class="mb-n" style="font-size:11px">CAO / Secretary</span></div>
+          </div>
+        </div>
+        <p style="margin-top:14px">Bills itself as a small family company despite being #3. The structure is too consolidated and lacking in diversity.</p>
+      </div>
+      <div class="panel tint">
+        <h4 style="color:var(--amaranth-soft)">Proposed — divided responsibility</h4>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:12px">
+          <div class="modelbox lit" style="width:120px;cursor:default"><span class="mb-n">CEO</span></div>
+          <div style="width:2px;height:12px;background:var(--amaranth)"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+            <div class="modelbox" style="cursor:default;min-height:40px"><span class="mb-n" style="font-size:11px">COO</span></div>
+            <div class="modelbox" style="cursor:default;min-height:40px"><span class="mb-n" style="font-size:11px">CFO</span></div>
+            <div class="modelbox" style="cursor:default;min-height:40px"><span class="mb-n" style="font-size:11px">CLO</span></div>
+            <div class="modelbox" style="cursor:default;min-height:40px"><span class="mb-n" style="font-size:11px">CIO</span></div>
+          </div>
+          <div style="width:2px;height:12px;background:var(--amaranth)"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+            <div class="modelbox" style="cursor:default;min-height:40px"><span class="mb-n" style="font-size:10.5px">Pres. Domestic</span></div>
+            <div class="modelbox" style="cursor:default;min-height:40px"><span class="mb-n" style="font-size:10.5px">Pres. International</span></div>
+          </div>
+        </div>
+        <p style="margin-top:14px">Drop the redundant CAO, split CFO/CLO, add a <b class="muted-strong">CIO</b> and domestic/international sales presidents. Inject diversity into leadership.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 45 · PROJECTED & VERDICT ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Projected Results · 2020 → 2022</span><h1>Does the plan pay off? Yes.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="four">
+      <div class="panel"><div class="stat"><span class="lbl">Revenue 2022</span><span class="big">$3.91B</span><span class="delta-up">▲ vs $3.44B</span></div></div>
+      <div class="panel"><div class="stat"><span class="lbl">Net Income 2022</span><span class="big">$57.3M</span><span class="delta-up">▲ recovering</span></div></div>
+      <div class="panel"><div class="stat"><span class="lbl">Debt-to-Equity</span><span class="big">0.30</span><span class="delta-up">still very low</span></div></div>
+      <div class="panel"><div class="stat"><span class="lbl">Current Ratio</span><span class="big">3.1</span><span class="delta-up">healthy</span></div></div>
+    </div>
+    <div class="panel tint">
+      <p class="lead" style="text-align:center">Even after borrowing the full <span class="amar">$91M</span>, leverage stays low and liquidity stays strong. The projected statements confirm the benefits outweigh the costs. PP&amp;E rises $20.7M/year as chicken houses convert to free-range.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 46 · CLOSE ============ -->
+<section class="slide" data-sec="C">
+  <div class="shead">
+    <div><span class="kicker">Executive Summary · The Verdict</span><h1>Pursue aggressive, disciplined growth.</h1></div>
+    <span class="sno"></span>
+  </div>
+  <div class="content center">
+    <div class="three">
+      <div class="panel edge"><h4 style="color:var(--paper)">Penetrate abroad</h4><p>China is open and tariff-free; Mexico sits next door. Large gains, minimal cost — fill the protein gap before rivals do.</p></div>
+      <div class="panel edge"><h4 style="color:var(--paper)">Adapt the product</h4><p>Convert ⅓ of growers to free-range over three years. 83% of millennials weigh animal welfare — this isn't a trend.</p></div>
+      <div class="panel edge"><h4 style="color:var(--paper)">Tell the story</h4><p>Hire a marketing director; add welfare labeling, ads, and a restaurant contest. Lift the brand without risky diversification.</p></div>
+    </div>
+    <div class="panel tint" style="text-align:center">
+      <p class="quote" style="font-size:24px">Sanderson Farms is strong, well-managed, and uniquely American — ready to compete more aggressively to secure its place as the provider of the <span class="amar">highest-quality chicken</span>, at home and abroad.</p>
+      <p class="cite">Strategic planning, in essence, is <b class="muted-strong">choosing what not to do.</b> · MGMT 497 · Chapter 1 + Sanderson Farms</p>
+    </div>
+  </div>
+</section>
+
+  </div><!-- /slides -->
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="nav">
+    <div class="nav-left">
+      <span class="brandmark"><b>MGMT&nbsp;497</b><span class="hide-sm">· Strategic Management</span></span>
+      <div class="seclinks" id="seclinks">
+        <button class="seclink" data-go="0">Intro</button>
+        <button class="seclink" data-go="2">Chapter 1</button>
+        <button class="seclink" data-go="27">Sanderson</button>
+        <button class="seclink" data-go="5">Tools ●</button>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="counter"><b id="curNo">01</b> / <span id="totNo">46</span></span>
+      <button class="navbtn" id="prev" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="navbtn" id="next" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </nav>
+</div><!-- /deck -->
+<div class="vz-tip" id="vztip"></div>
+<script>
+/* ===================== NAVIGATION ===================== */
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+const topfill=document.getElementById('topfill');
+const curNo=document.getElementById('curNo');
+document.getElementById('totNo').textContent=String(total).padStart(2,'0');
+slides.forEach((s,i)=>{const sn=s.querySelector('.sno');if(sn)sn.textContent=String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');});
+let current=0;
+const secLinks=[...document.querySelectorAll('.seclink')];
+function updateSec(){
+  let key=0; if(current>1&&current<=26)key=2; else if(current>26)key=27;
+  secLinks.forEach(l=>l.classList.toggle('active', +l.dataset.go===key));
+}
+function go(i){
+  current=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,idx)=>s.classList.toggle('active',idx===current));
+  topfill.style.right=(100-((current+1)/total*100))+'%';
+  curNo.textContent=String(current+1).padStart(2,'0');
+  const sc=slides[current].querySelector('.content'); if(sc)sc.scrollTop=0;
+  updateSec();
+}
+document.getElementById('prev').addEventListener('click',()=>go(current-1));
+document.getElementById('next').addEventListener('click',()=>go(current+1));
+secLinks.forEach(l=>l.addEventListener('click',()=>go(+l.dataset.go)));
+document.addEventListener('keydown',e=>{
+  const t=e.target.tagName; if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(current+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1);}
+  else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(total-1);}
+});
+
+/* ---- scale the fixed 1280x720 slide canvas to always fit the viewport ---- */
+const stageEl=document.querySelector('.slides');
+const BASE_W=1280, BASE_H=720;
+function fit(){
+  const availW=stageEl.clientWidth, availH=stageEl.clientHeight;
+  if(!availW||!availH) return;
+  const s=Math.min(availW/BASE_W, availH/BASE_H);
+  stageEl.style.setProperty('--s', s);
+}
+window.addEventListener('resize',fit);
+window.addEventListener('orientationchange',fit);
+if(window.visualViewport) window.visualViewport.addEventListener('resize',fit);
+fit();
+go(0);
+
+/* ===================== HELPERS ===================== */
+const SVGNS='http://www.w3.org/2000/svg';
+function el(tag,attrs){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function txt(x,y,s,cls,extra){const e=el('text',Object.assign({x:x,y:y,class:cls||'axlabel'},extra||{}));e.textContent=s;return e;}
+const tip=document.getElementById('vztip');
+function showTip(html,x,y){tip.innerHTML=html;tip.style.display='block';let lx=x+16,ly=y+16;if(lx>window.innerWidth-250)lx=x-230;tip.style.left=lx+'px';tip.style.top=ly+'px';}
+function hideTip(){tip.style.display='none';}
+const fmtUSD=n=>'$'+n.toLocaleString('en-US');
+
+/* ===================== TOOL 01 · MODEL ===================== */
+(function(){
+  const boxes=[...document.querySelectorAll('#modelTool .modelbox')];
+  const bands=[...document.querySelectorAll('#modelTool .stage-band')];
+  const titleEl=document.getElementById('mdlTitle'),descEl=document.getElementById('mdlDesc');
+  const playBtn=document.getElementById('mdlPlay'),stepBtn=document.getElementById('mdlStep');
+  const info=[
+    {t:'Ch 2 · Vision & Mission',d:'Establish where the firm wants to go. Everything in strategy flows from core values, vision, and mission.'},
+    {t:'Ch 3 · External Audit',d:'Scan economic, social, political, technological, and competitive forces to find opportunities and threats.'},
+    {t:'Ch 4 · Internal Audit',d:'Assess management, marketing, finance/accounting, production, and information systems for strengths and weaknesses.'},
+    {t:'Ch 5 · Strategies in Action',d:'Generate alternative strategies — integration, intensive, diversification, and defensive moves.'},
+    {t:'Ch 6 · Strategy Analysis & Choice',d:'Use matrices (SWOT, SPACE, BCG, IE, QSPM) to decide which strategies to actually pursue.'},
+    {t:'Ch 7 · Management & Marketing',d:'Implement: set annual objectives, motivate people, redirect marketing, and allocate resources.'},
+    {t:'Ch 8 · Finance & Accounting',d:'Implement: raise capital, build projected statements, value the firm, and manage budgets.'},
+    {t:'Ch 9 · Evaluation & Governance',d:'Review the factors, measure performance, and take corrective action — then feed everything back.'}
+  ];
+  function light(i){
+    boxes.forEach(b=>b.classList.toggle('lit',+b.dataset.box===i));
+    const stg=+boxes.find(b=>+b.dataset.box===i).dataset.stage;
+    bands.forEach((bd,si)=>bd.classList.toggle('lit',si===stg));
+    titleEl.textContent=info[i].t; descEl.textContent=info[i].d;
+  }
+  boxes.forEach(b=>b.addEventListener('click',()=>{stop();light(+b.dataset.box);}));
+  let timer=null,step=0;
+  function tick(){light(step%8);step++;if(step>=8){stop();}}
+  function play(){stop();step=0;tick();timer=setInterval(tick,950);playBtn.textContent='⏸ Pause';}
+  function stop(){if(timer){clearInterval(timer);timer=null;}playBtn.textContent='▶ Play the loop';}
+  playBtn.addEventListener('click',()=>{timer?stop():play();});
+  stepBtn.addEventListener('click',()=>{stop();light(step%8);step++;});
+})();
+
+/* ===================== TOOL 02 · CONCEPT QUIZ ===================== */
+(function(){
+  const bank=[
+    {q:'"XYZ Inc. is hiring fifty more salespersons."',opts:['Opportunity','Strategy','Strength'],a:1,fb:'A <b>strategy</b> — it is an action the firm is taking.'},
+    {q:'"XYZ Inc. has fifty salespersons."',opts:['Opportunity','Strategy','Strength'],a:2,fb:'A <b>strength</b> — an internal resource the firm already possesses.'},
+    {q:'"A rival firm has only fifty salespersons."',opts:['Opportunity','Strategy','Threat'],a:0,fb:'An <b>opportunity</b> — a competitor weakness you can exploit.'},
+    {q:'"US poultry consumption is rising 0.1% a year."',opts:['Opportunity','Weakness','Strategy'],a:0,fb:'External and favorable = an <b>opportunity</b>.'},
+    {q:'"Sanderson has no organic or free-range line."',opts:['Threat','Weakness','Opportunity'],a:1,fb:'Internal and unfavorable = a <b>weakness</b>.'},
+    {q:'"Grow exports to China by 25% this year."',opts:['Objective','Strategy','Opportunity'],a:1,fb:'The means to reach an objective = a <b>strategy</b>.'},
+    {q:'"85% of independent restaurants may close."',opts:['Threat','Weakness','Strategy'],a:0,fb:'External and harmful = a <b>threat</b>.'},
+    {q:'"Reach $500 revenue per square foot by 2027."',opts:['Policy','Objective','Strength'],a:1,fb:'A specific, measurable result sought = an <b>objective</b>.'}
+  ];
+  const qE=document.getElementById('quizQ'),oE=document.getElementById('quizOpts'),fE=document.getElementById('quizFb'),sE=document.getElementById('quizScore'),nE=document.getElementById('quizNext');
+  let idx=0,answered=false,score=0,asked=0;
+  function render(){
+    answered=false; const item=bank[idx];
+    qE.textContent=item.q; oE.innerHTML=''; fE.innerHTML='Read the statement, then choose the term it best fits.';
+    item.opts.forEach((o,i)=>{
+      const b=document.createElement('button'); b.className='quiz-opt'; b.textContent=o;
+      b.addEventListener('click',()=>choose(i,b)); oE.appendChild(b);
+    });
+  }
+  function choose(i,btn){
+    if(answered)return; answered=true; asked++;
+    const item=bank[idx]; const all=[...oE.children];
+    all[item.a].classList.add('correct');
+    if(i===item.a){score++;fE.innerHTML='✓ Correct. '+item.fb;}
+    else{btn.classList.add('wrong');fE.innerHTML='✗ Not quite. '+item.fb;}
+    sE.textContent='Score '+score+' / '+asked;
+  }
+  nE.addEventListener('click',()=>{idx=(idx+1)%bank.length;render();});
+  render();
+})();
+
+/* ===================== TOOL 03 · MISSION X-RAY ===================== */
+(function(){
+  const defs={
+    '1':{t:'1 · Customers',d:'Who are the firm\'s customers? — households and the food-service industry.'},
+    '2':{t:'2 · Products or Services',d:'What does the firm produce? — chicken products.'},
+    '3':{t:'3 · Markets',d:'Where does the firm compete geographically? — North America and around the world.'},
+    '4':{t:'4 · Technology',d:'Is the firm technologically current? — state-of-the-art husbandry and production technology.'},
+    '5':{t:'5 · Survival, Growth, Profitability',d:'Committed to growth and soundness? — perfecting production "from birth to death".'},
+    '6':{t:'6 · Philosophy',d:'The firm\'s beliefs, values, and priorities — caring for its animals and the environment.'},
+    '7':{t:'7 · Self-Concept',d:'The distinctive competence / competitive advantage — high-quality, affordable chicken.'},
+    '8':{t:'8 · Public Image',d:'Responsive to social and community concerns? — social and environmental responsibility.'},
+    '9':{t:'9 · Employees',d:'Are employees a valuable asset? — caring for our employees.'}
+  };
+  const chips=[...document.querySelectorAll('#missChips .chip')];
+  const phrases=[...document.querySelectorAll('#missText .ph')];
+  const dT=document.getElementById('missDefT'),dD=document.getElementById('missDefD');
+  function pick(c){
+    chips.forEach(ch=>ch.classList.toggle('on',ch.dataset.comp===c));
+    phrases.forEach(p=>{const pc=p.dataset.comp.replace('b','');p.classList.toggle('lit',pc===c);});
+    dT.textContent=defs[c].t; dD.textContent=defs[c].d;
+  }
+  chips.forEach(ch=>ch.addEventListener('click',()=>pick(ch.dataset.comp)));
+  phrases.forEach(p=>p.addEventListener('click',()=>pick(p.dataset.comp.replace('b',''))));
+})();
+
+/* ===================== TOOL 04 · SWOT GENERATOR ===================== */
+(function(){
+  const strat={
+    'S_O':'Use production gains to grow exports to China by 25% in one year.',
+    'W_O':'Shift 5% of fresh-pack production to frozen-pack to serve export demand.',
+    'S_T':'Shift 50% of food-service production to export markets.',
+    'W_T':'Offer incentives for farmers to transition to free-range / organic production.'
+  };
+  const names={SO:'SO Strategy · Strengths × Opportunities',WO:'WO Strategy · Weaknesses × Opportunities',ST:'ST Strategy · Strengths × Threats',WT:'WT Strategy · Weaknesses × Threats'};
+  const intBtns=[...document.querySelectorAll('#swotInternal button')];
+  const extBtns=[...document.querySelectorAll('#swotExternal button')];
+  const cells=[...document.querySelectorAll('#swotTool .swot-cell')];
+  const tEl=document.getElementById('swotType'),stEl=document.getElementById('swotStrat'),cEl=document.getElementById('swotCodes');
+  let selI=null,selE=null;
+  function recompute(){
+    cells.forEach(c=>c.classList.remove('lit'));
+    if(selI&&selE){
+      const quad=selI.type+selE.type;
+      cells.forEach(c=>c.classList.toggle('lit',c.dataset.quad===quad));
+      tEl.textContent=names[quad];
+      stEl.textContent=strat[selI.type+'_'+selE.type];
+      cEl.textContent='['+selI.code+'] + ['+selE.code+']  →  '+quad+' quadrant';
+    }
+  }
+  intBtns.forEach(b=>b.addEventListener('click',()=>{
+    intBtns.forEach(x=>x.classList.remove('primary'));b.classList.add('primary');
+    selI={type:b.dataset.itype,code:b.dataset.code};recompute();
+  }));
+  extBtns.forEach(b=>b.addEventListener('click',()=>{
+    extBtns.forEach(x=>x.classList.remove('primary'));b.classList.add('primary');
+    selE={type:b.dataset.etype,code:b.dataset.code};recompute();
+  }));
+})();
+
+/* ===================== TOOL 05 · CPM ===================== */
+(function(){
+  const F=[['International Market Penetration',0.14,[2,4,1]],['Domestic Market Penetration',0.12,[2,4,3]],['Market Share',0.10,[2,4,3]],['Product Quality',0.10,[4,2,3]],['Price Competitiveness',0.10,[4,2,3]],['Customer Loyalty',0.09,[2,4,3]],['Financial Profit',0.08,[3,2,1]],['Advertising',0.07,[3,4,2]],['Customer Service',0.06,[4,3,2]],['Employee Dedication',0.06,[4,1,2]],['Top Management',0.06,[4,3,2]],['Product Variety',0.02,[2,4,3]]];
+  const labels=['Sanderson','Tyson',"Pilgrim's"], colors=['var(--amaranth)','var(--gold)','var(--teal)'];
+  let R=F.map(f=>f[2].slice());
+  const mount=document.getElementById('cpmTable');
+  function build(){
+    let h='<table class="ttable"><thead><tr><th>Critical Success Factor</th><th class="c">Wt</th><th class="c">SF</th><th class="c">TY</th><th class="c">PP</th></tr></thead><tbody>';
+    F.forEach((f,i)=>{h+='<tr><td class="fac" style="font-size:12px">'+f[0]+'</td><td class="c mono" style="font-size:11px;color:var(--soft)">'+f[1].toFixed(2)+'</td>';
+      for(let c=0;c<3;c++){h+='<td class="c"><button class="ratebtn on" data-f="'+i+'" data-c="'+c+'" title="Click to change rating 1-4">'+R[i][c]+'</button></td>';}
+      h+='</tr>';});
+    h+='<tr class="tot"><td>Total weighted score</td><td class="c mono">1.00</td><td class="c mono" id="cpmT0"></td><td class="c mono" id="cpmT1"></td><td class="c mono" id="cpmT2"></td></tr></tbody></table>';
+    mount.innerHTML=h; update();
+  }
+  function totals(){return [0,1,2].map(c=>F.reduce((s,f,i)=>s+f[1]*R[i][c],0));}
+  function drawBars(t){
+    const svg=document.getElementById('cpmBars');svg.innerHTML='';
+    const W=300,H=210,padB=34,padT=26,padL=16,plotH=H-padB-padT,bw=56,gap=((W-padL*2)-bw*3)/2;
+    svg.appendChild(el('line',{x1:padL,y1:H-padB,x2:W-padL,y2:H-padB,class:'axline'}));
+    t.forEach((v,i)=>{const x=padL+i*(bw+gap),hh=v/4*plotH,y=H-padB-hh;
+      svg.appendChild(el('rect',{x:x,y:y,width:bw,height:hh,rx:5,fill:colors[i],opacity:.88}));
+      svg.appendChild(txt(x+bw/2,y-6,v.toFixed(2),'bubble-txt',{'text-anchor':'middle'}));
+      svg.appendChild(txt(x+bw/2,H-padB+15,labels[i],'axlabel',{'text-anchor':'middle'}));});
+  }
+  function update(){
+    const t=totals();
+    ['cpmT0','cpmT1','cpmT2'].forEach((id,i)=>{const e=document.getElementById(id);e.textContent=t[i].toFixed(2);e.style.color=colors[i];});
+    drawBars(t);
+    const mx=t.indexOf(Math.max(...t));
+    document.getElementById('cpmVerdict').innerHTML='<span class="rk">Strongest competitor</span><div class="rv" style="font-size:22px;color:'+colors[mx]+'">'+labels[mx]+' · '+t[mx].toFixed(2)+'</div>';
+  }
+  mount.addEventListener('click',e=>{const b=e.target.closest('.ratebtn');if(!b)return;const f=+b.dataset.f,c=+b.dataset.c;R[f][c]=R[f][c]%4+1;b.textContent=R[f][c];update();});
+  document.getElementById('cpmReset').addEventListener('click',()=>{R=F.map(f=>f[2].slice());build();});
+  build();
+})();
+
+/* ===================== TOOL 06 · RATIO EXPLORER ===================== */
+(function(){
+  const R={
+    liquidity:[{n:'Current Ratio',v:[2.85,2.69,3.10],note:'Current assets ÷ current liabilities. Comfortably above 2 — a deep short-term cushion.'},{n:'Quick Ratio',v:[1.64,1.35,1.76],note:'Strips out inventory. Still above 1 — bills covered without selling stock.'}],
+    leverage:[{n:'Debt-to-Total-Assets',v:[0.16,0.20,0.23],note:'Only ~20¢ of every asset dollar is financed by debt — very conservative.'},{n:'Debt-to-Equity',v:[0.20,0.25,0.30],note:'Well under 0.5 every year — lots of unused borrowing capacity.'},{n:'Times-Interest-Earned',v:[-35,16,13],note:'EBIT ÷ interest. 2018 was distorted; 2019 onward easily covers interest.'}],
+    activity:[{n:'Inventory Turnover',v:[12.39,10.89,11.50],note:'High turns reflect a perishable product moving fast off the shelf.'},{n:'Fixed-Asset Turnover',v:[2.98,2.90,3.13],note:'Sales per dollar of plant & equipment — improving with new capacity.'},{n:'Total-Asset Turnover',v:[1.95,1.94,1.97],note:'Each asset dollar produces ~$1.95 in sales — steady efficiency.'}],
+    profit:[{n:'Gross Profit Margin',v:[8,8,8],u:'%',note:'Thin by design — commodity poultry is a low-margin, high-volume game.'},{n:'Operating Margin',v:[1,2,2],u:'%',note:'Slim operating margins leave little room for strategic error.'},{n:'Return on Equity',v:[4,4,4],u:'%',note:'Modest ROE — but on a very low-risk, low-debt capital base.'}]
+  };
+  const body=document.getElementById('ratioBody'),tabs=[...document.querySelectorAll('#ratioTabs .btnseg')];
+  function fmt(x,u){return (u||'')+x+(u?'':'');}
+  function render(cat){
+    body.innerHTML=R[cat].map(r=>{
+      const u=r.u||''; const yrs=['2018','2019','Proj'];
+      const badges=r.v.map((val,i)=>'<span class="pill mono" style="'+(i===2?'border-color:var(--line);color:var(--amaranth-soft)':'')+'">'+yrs[i]+' <b>'+(i===2?'':'')+val+u+'</b></span>').join('');
+      const trend=r.v[2]>r.v[1]?'<span class="ok">▲ improving</span>':r.v[2]<r.v[1]?'<span class="delta-dn">▼ easing</span>':'<span style="color:var(--soft)">→ steady</span>';
+      return '<div class="panel flush" style="border:1px solid var(--line-soft)"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="color:var(--paper)">'+r.n+' <span style="font-family:var(--mono);font-size:11px;font-weight:400">'+trend+'</span></h4><div class="badge-row">'+badges+'</div></div><p style="margin-top:8px">'+r.note+'</p></div>';
+    }).join('');
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===t));render(t.dataset.cat);}));
+  render('liquidity');
+})();
+
+/* ===================== TOOLS 07 & 08 · IFE / EFE ===================== */
+(function(){
+  function buildMatrix(cfg){
+    const list=document.getElementById(cfg.listId);
+    const ratings=cfg.data.map(d=>d.r);
+    const tc=k=>k==='S'?'var(--ok)':k==='W'?'var(--amaranth)':k==='O'?'var(--gold)':'var(--teal)';
+    function row(d,i){let b='';for(let v=1;v<=4;v++)b+='<button class="ratebtn'+(ratings[i]===v?' on':'')+'" data-i="'+i+'" data-v="'+v+'">'+v+'</button>';
+      return '<div class="mtx-row" style="display:flex;align-items:center;gap:9px;border:1px solid var(--line-soft);border-radius:7px"><span style="font-family:var(--mono);font-size:10px;font-weight:600;color:'+tc(d.k)+';border:1px solid '+tc(d.k)+';border-radius:5px;padding:1px 5px;flex:none">'+d.k+'</span><span style="flex:1;font-size:11.5px;color:var(--muted);line-height:1.3">'+d.t+'</span><span style="font-family:var(--mono);font-size:10.5px;color:var(--soft);flex:none">'+d.w.toFixed(2)+'</span><span class="rateset" style="flex:none">'+b+'</span></div>';}
+    function recompute(){const tot=cfg.data.reduce((s,d,i)=>s+d.w*ratings[i],0);
+      document.getElementById(cfg.scoreId).textContent=tot.toFixed(2);
+      document.getElementById(cfg.mkId).style.left=((tot-1)/3*100)+'%';
+      const above=tot>=2.5;
+      document.getElementById(cfg.verdictId).innerHTML='<span class="verdict '+(above?'win':'hot')+'">'+(above?'Above the 2.5 average':'Below the 2.5 average')+'</span>';}
+    function render(){list.innerHTML=cfg.data.map(row).join('');recompute();}
+    list.addEventListener('click',e=>{const b=e.target.closest('.ratebtn');if(!b)return;const i=+b.dataset.i,v=+b.dataset.v;ratings[i]=v;[...b.parentElement.children].forEach(x=>x.classList.toggle('on',+x.dataset.v===v));recompute();});
+    document.getElementById(cfg.resetId).addEventListener('click',()=>{cfg.data.forEach((d,i)=>ratings[i]=d.r);render();});
+    render();
+  }
+  const ifeData=[{k:'S',w:0.08,r:4,t:'Pounds of poultry sold up ~3% (2018→2019)'},{k:'S',w:0.07,r:3,t:'International export gains of $112M'},{k:'S',w:0.06,r:4,t:'New state-of-the-art Tyler, TX plant online'},{k:'S',w:0.05,r:3,t:'Pounds processed up 405M in 2019'},{k:'S',w:0.04,r:1,t:'Discontinued antibiotic use (2018)'},{k:'S',w:0.03,r:3,t:'OSHA injury rate down 10%'},{k:'S',w:0.03,r:3,t:'99% third-party welfare audit score'},{k:'S',w:0.03,r:3,t:'Avg contract farmer retained >20 years'},{k:'S',w:0.01,r:4,t:"Forbes 'Best Employers' 2019"},{k:'S',w:0.01,r:3,t:'88% of new hires minorities & women'},{k:'W',w:0.10,r:2,t:'Earnings fell 38.6% (2019→2020)'},{k:'W',w:0.08,r:2,t:'EPS down $0.93 vs prior year'},{k:'W',w:0.08,r:2,t:'Share price down 34%'},{k:'W',w:0.07,r:1,t:'Dependent on a single protein — chicken'},{k:'W',w:0.05,r:2,t:'Total liabilities rose to $356M'},{k:'W',w:0.05,r:3,t:'4.7% fewer packaged lbs (COVID demand)'},{k:'W',w:0.05,r:1,t:'No organic line (Tyson organic +7%)'},{k:'W',w:0.05,r:1,t:'No outdoor access (Perdue at 25%)'},{k:'W',w:0.04,r:2,t:'Top 10 customers = 54% of net sales'},{k:'W',w:0.02,r:3,t:'Pending lawsuits incl. price-fixing'}];
+  const efeData=[{k:'O',w:0.10,r:4,t:'US poultry consumption rising to 109.4 lb/person'},{k:'O',w:0.08,r:4,t:'Poultry price rising ~0.8%/yr'},{k:'O',w:0.04,r:3,t:'Broiler exports +4.2%; China demand'},{k:'O',w:0.04,r:2,t:'Industry profit margins steady (+0.4%)'},{k:'O',w:0.04,r:2,t:'Grain per salable lb cut 50% in 40 yrs'},{k:'O',w:0.03,r:4,t:'15-yr contracts lifted farmer retention 24%'},{k:'O',w:0.02,r:1,t:'Automation cut OSHA violations 86%'},{k:'O',w:0.02,r:1,t:'Mechanization: 3k→15k birds/hour'},{k:'O',w:0.02,r:3,t:'Feed grain prices down 2.7%'},{k:'O',w:0.01,r:2,t:'Diesel down $0.62/gallon'},{k:'T',w:0.12,r:1,t:'40,517 meatpacking workers COVID-positive'},{k:'T',w:0.10,r:1,t:'Plants at ~70% (COVID shutdowns/absences)'},{k:'T',w:0.09,r:3,t:'Processing demand down 43% (food-service)'},{k:'T',w:0.09,r:3,t:'85% of indie restaurants may close'},{k:'T',w:0.06,r:3,t:'Real GDP fell 32.9% in Q2 2020'},{k:'T',w:0.06,r:4,t:'Net immigration down >70% (labor supply)'},{k:'T',w:0.03,r:1,t:'Free-range/organic demand up 19%'},{k:'T',w:0.03,r:1,t:'Plant-based meat in 11.9% of households'},{k:'T',w:0.01,r:3,t:'Industry revenue growth just 0.3%'},{k:'T',w:0.01,r:1,t:'Industry-wide price-fixing indictments'}];
+  buildMatrix({listId:'ifeList',scoreId:'ifeScore',mkId:'ifeMk',verdictId:'ifeVerdict',resetId:'ifeReset',data:ifeData});
+  buildMatrix({listId:'efeList',scoreId:'efeScore',mkId:'efeMk',verdictId:'efeVerdict',resetId:'efeReset',data:efeData});
+})();
+
+/* ===================== TOOL 09 · SPACE ===================== */
+(function(){
+  const svg=document.getElementById('spaceChart');
+  const ids={FP:'spFP',IP:'spIP',SP:'spSP',CP:'spCP'};
+  const cx=160,cy=160,scale=20;
+  function base(){
+    svg.innerHTML='';
+    svg.appendChild(el('rect',{x:cx,y:30,width:130,height:130,class:'quad-fill-a'}));
+    svg.appendChild(el('line',{x1:30,y1:cy,x2:290,y2:cy,class:'axline'}));
+    svg.appendChild(el('line',{x1:cx,y1:30,x2:cx,y2:290,class:'axline'}));
+    svg.appendChild(txt(cx,24,'FP +','axlabel',{'text-anchor':'middle',fill:'var(--ok)'}));
+    svg.appendChild(txt(cx,304,'SP −','axlabel',{'text-anchor':'middle',fill:'var(--amaranth)'}));
+    svg.appendChild(txt(298,cy+3,'IP +','axlabel',{'text-anchor':'start',fill:'var(--ok)'}));
+    svg.appendChild(txt(22,cy+3,'CP −','axlabel',{'text-anchor':'end',fill:'var(--amaranth)'}));
+    svg.appendChild(txt(cx+66,44,'AGGRESSIVE','quad-label hot',{'text-anchor':'middle'}));
+    svg.appendChild(txt(cx-66,44,'CONSERVATIVE','quad-label',{'text-anchor':'middle'}));
+    svg.appendChild(txt(cx+66,284,'COMPETITIVE','quad-label',{'text-anchor':'middle'}));
+    svg.appendChild(txt(cx-66,284,'DEFENSIVE','quad-label',{'text-anchor':'middle'}));
+  }
+  function draw(){
+    base();
+    const FP=+document.getElementById(ids.FP).value,IP=+document.getElementById(ids.IP).value,SP=+document.getElementById(ids.SP).value,CP=+document.getElementById(ids.CP).value;
+    const x=IP+CP, y=FP+SP;
+    const tx=cx+x*scale, ty=cy-y*scale;
+    svg.appendChild(el('line',{x1:cx,y1:cy,x2:tx,y2:ty,stroke:'var(--amaranth)','stroke-width':3,'stroke-linecap':'round'}));
+    svg.appendChild(el('circle',{cx:tx,cy:ty,r:7,fill:'#fff',stroke:'var(--amaranth)','stroke-width':3}));
+    const q=x>=0?(y>=0?'AGGRESSIVE':'COMPETITIVE'):(y>=0?'CONSERVATIVE':'DEFENSIVE');
+    document.getElementById('spaceVerdict').textContent=q;
+    document.getElementById('spaceVec').textContent='x = '+(x>=0?'+':'')+x.toFixed(2)+'  ·  y = '+(y>=0?'+':'')+y.toFixed(2);
+    document.getElementById('spFPv').textContent='+'+FP.toFixed(1);
+    document.getElementById('spIPv').textContent='+'+IP.toFixed(1);
+    document.getElementById('spSPv').textContent='−'+Math.abs(SP).toFixed(1);
+    document.getElementById('spCPv').textContent='−'+Math.abs(CP).toFixed(1);
+  }
+  ['spFP','spIP','spSP','spCP'].forEach(id=>document.getElementById(id).addEventListener('input',draw));
+  document.getElementById('spaceReset').addEventListener('click',()=>{document.getElementById('spFP').value=4.2;document.getElementById('spIP').value=3.2;document.getElementById('spSP').value=-3.8;document.getElementById('spCP').value=-2.8;draw();});
+  draw();
+})();
+
+/* ===================== TOOL 10 · BCG ===================== */
+(function(){
+  const D=[{n:'United States',rev:3161,g:0.05,rms:0.25},{n:'Mexico',rev:157,g:0.02,rms:2.06},{n:'Central Asia',rev:44,g:0.13,rms:0.12},{n:'Other Exports',rev:78,g:-0.02,rms:0.30}];
+  const svg=document.getElementById('bcgChart');
+  const padL=46,padR=20,padT=28,padB=34,W=360,H=320,plotW=W-padL-padR,plotH=H-padT-padB;
+  const xS=rms=>padL+(1-Math.min(rms,2.2)/2.2)*plotW;
+  const yS=g=>padT+(0.20-g)/0.25*plotH;
+  const quad=d=>d.rms>=1?(d.g>=0?'Star':'Cash Cow'):(d.g>=0?'Question Mark':'Dog');
+  const col=d=>{const q=quad(d);return q==='Star'?'var(--gold)':q==='Question Mark'?'var(--amaranth)':q==='Cash Cow'?'var(--teal)':'var(--teal)';};
+  function build(){
+    svg.innerHTML='';
+    svg.appendChild(el('rect',{x:padL,y:padT,width:plotW,height:plotH,fill:'none',stroke:'rgba(255,255,255,.12)'}));
+    const dx=xS(1.0),dy=yS(0);
+    svg.appendChild(el('line',{x1:dx,y1:padT,x2:dx,y2:padT+plotH,class:'gridline'}));
+    svg.appendChild(el('line',{x1:padL,y1:dy,x2:padL+plotW,y2:dy,class:'gridline'}));
+    svg.appendChild(txt((padL+dx)/2,padT+12,'STARS','quad-label',{'text-anchor':'middle',fill:'var(--gold)'}));
+    svg.appendChild(txt((dx+padL+plotW)/2,padT+12,'QUESTION MARKS','quad-label',{'text-anchor':'middle',fill:'var(--amaranth)'}));
+    svg.appendChild(txt((padL+dx)/2,padT+plotH-8,'CASH COWS','quad-label',{'text-anchor':'middle'}));
+    svg.appendChild(txt((dx+padL+plotW)/2,padT+plotH-8,'DOGS','quad-label',{'text-anchor':'middle'}));
+    svg.appendChild(txt(W/2,H-8,'Relative Market Share (High ← → Low)','axlabel',{'text-anchor':'middle'}));
+    svg.appendChild(txt(14,H/2,'Industry Growth','axlabel',{'text-anchor':'middle',transform:'rotate(-90 14 '+(H/2)+')'}));
+    D.forEach(d=>{
+      const x=xS(d.rms),y=yS(d.g),r=6+(Math.sqrt(d.rev)/Math.sqrt(3161))*16;
+      const c=el('circle',{cx:x,cy:y,r:r,fill:col(d),opacity:.55,stroke:col(d),'stroke-width':1.5,class:'bubble'});
+      const show=()=>{document.getElementById('bcgName').textContent=d.n+' · '+quad(d);document.getElementById('bcgDesc').innerHTML='Revenue <b class="mono">$'+d.rev+'M</b> · growth <b class="mono">'+(d.g*100).toFixed(0)+'%</b> · relative share <b class="mono">'+d.rms.toFixed(2)+'</b>';};
+      c.addEventListener('mouseenter',e=>{show();showTip('<b>'+d.n+'</b><br>'+quad(d),e.clientX,e.clientY);});
+      c.addEventListener('mousemove',e=>showTip('<b>'+d.n+'</b><br>'+quad(d),e.clientX,e.clientY));
+      c.addEventListener('mouseleave',hideTip);
+      c.addEventListener('click',show);
+      svg.appendChild(c);
+      svg.appendChild(txt(x,y-r-4,d.n,'bubble-txt',{'text-anchor':'middle','font-size':'9.5'}));
+    });
+  }
+  build();
+})();
+
+/* ===================== TOOL 11 · PERCEPTUAL MAP ===================== */
+(function(){
+  const D=[{n:'Sanderson Farms',x:1,y:4,c:'var(--amaranth)',note:'Narrow variety, high quality, low price — its distinctive niche.'},{n:'Perdue Farms',x:3,y:5,c:'var(--violet)',note:'Some diversification; mid price; an outdoor-access push.'},{n:"Pilgrim's Pride",x:7,y:7,c:'var(--gold)',note:'Broad lines and a higher price on name recognition.'},{n:'Tyson Foods',x:9,y:8,c:'var(--teal)',note:'Most diversified, premium-priced, strongest brand.'},{n:'Koch Foods',x:9,y:2,c:'var(--soft)',note:'High variety paired with a low-price positioning.'}];
+  const svg=document.getElementById('percChart');
+  const padL=40,padR=20,padT=24,W=340,H=300,padB2=34,plotW=W-padL-padR,plotH=H-padT-padB2;
+  const xS=v=>padL+v/10*plotW, yS=v=>padT+(1-v/10)*plotH;
+  svg.innerHTML='';
+  svg.appendChild(el('rect',{x:padL,y:padT,width:plotW,height:plotH,fill:'none',stroke:'rgba(255,255,255,.12)'}));
+  svg.appendChild(el('line',{x1:xS(5),y1:padT,x2:xS(5),y2:padT+plotH,class:'gridline'}));
+  svg.appendChild(el('line',{x1:padL,y1:yS(5),x2:padL+plotW,y2:yS(5),class:'gridline'}));
+  svg.appendChild(txt(W/2,H-8,'Product Variety (Low → High)','axlabel',{'text-anchor':'middle'}));
+  svg.appendChild(txt(12,H/2,'Price (Low → High)','axlabel',{'text-anchor':'middle',transform:'rotate(-90 12 '+(H/2)+')'}));
+  D.forEach(d=>{
+    const x=xS(d.x),y=yS(d.y);
+    const c=el('circle',{cx:x,cy:y,r:13,fill:d.c,opacity:.5,stroke:d.c,'stroke-width':2,class:'bubble'});
+    const show=()=>{document.getElementById('percName').textContent=d.n;document.getElementById('percDesc').textContent=d.note;};
+    c.addEventListener('mouseenter',e=>{show();showTip('<b>'+d.n+'</b>',e.clientX,e.clientY);});
+    c.addEventListener('mousemove',e=>showTip('<b>'+d.n+'</b>',e.clientX,e.clientY));
+    c.addEventListener('mouseleave',hideTip);
+    c.addEventListener('click',show);
+    svg.appendChild(c);
+    svg.appendChild(txt(x,y+(d.y>5?22:-18),d.n,'bubble-txt',{'text-anchor':'middle','font-size':'9.5'}));
+  });
+})();
+
+/* ===================== TOOL 12 · RECOMMENDATIONS ===================== */
+(function(){
+  const D=[{n:'Grow China exports +25% in one year',c:750000,core:true},{n:'New animal-welfare certified packaging',c:50000},{n:'Four new "no antibiotics" ad campaigns',c:20000000},{n:'Grow Mexico exports +50%',c:851906},{n:'$500 sign-on bonus for domestic recruits',c:4875000},{n:'Convert ⅓ of farmers to free-range',c:62160000,core:true},{n:'Restaurant contest — free chicken for a year',c:65700},{n:'Shareholder COVID-resilience pamphlet',c:2497000},{n:'Hire a director of marketing',c:145269},{n:'Shift 5% fresh-pack to frozen-pack',c:0}];
+  const MAX=91394875;
+  const list=document.getElementById('recsList');
+  let on=D.map(()=>false);
+  const check='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+  function render(){
+    list.innerHTML=D.map((d,i)=>'<div class="chk'+(on[i]?' on':'')+'" data-i="'+i+'"><span class="box">'+check+'</span><span class="txt">'+(d.core?'<span class="ok">★</span> ':'')+d.n+'</span><span class="cost">'+(d.c===0?'no cost':'$'+(d.c/1000).toLocaleString('en-US')+'K')+'</span></div>').join('');
+    update();
+  }
+  function update(){
+    const tot=D.reduce((s,d,i)=>s+(on[i]?d.c:0),0),cnt=on.filter(Boolean).length;
+    document.getElementById('recsTotal').textContent=fmtUSD(tot);
+    document.getElementById('recsBar').style.width=(tot/MAX*100)+'%';
+    document.getElementById('recsCount').textContent=cnt;
+  }
+  list.addEventListener('click',e=>{const r=e.target.closest('.chk');if(!r)return;const i=+r.dataset.i;on[i]=!on[i];r.classList.toggle('on',on[i]);update();});
+  document.getElementById('recsAll').addEventListener('click',()=>{on=D.map(()=>true);render();});
+  render();
+})();
+
+/* ===================== TOOL 13 · EPS-EBIT ===================== */
+(function(){
+  const fin={debt:{shares:22203920,interest:1370923,label:'100% Debt financing'},half:{shares:22577631,interest:685462,label:'50 / 50 financing'},stock:{shares:22951343,interest:0,label:'100% Stock financing'}};
+  const TAX=0.21;
+  const eps=(ebit,m)=>(ebit-fin[m].interest)*(1-TAX)/fin[m].shares;
+  const svg=document.getElementById('epsChart');
+  const padL=44,padR=14,padT=16,padB=30,W=360,H=260,plotW=W-padL-padR,plotH=H-padT-padB;
+  const xS=e=>padL+(e-20)/60*plotW, yS=p=>padT+(1-Math.min(p,3)/3)*plotH;
+  let mode='debt';
+  function lineFor(m,color,dash){
+    let pts='';for(let e=20;e<=80;e+=2){pts+=xS(e)+','+yS(eps(e*1e6,m))+' ';}
+    return el('polyline',{points:pts.trim(),fill:'none',stroke:color,'stroke-width':2.4,'stroke-dasharray':dash||''});
+  }
+  function draw(){
+    svg.innerHTML='';
+    [0,1,2,3].forEach(p=>{const y=yS(p);svg.appendChild(el('line',{x1:padL,y1:y,x2:padL+plotW,y2:y,class:'gridline'}));svg.appendChild(txt(padL-8,y+3,'$'+p,'axlabel',{'text-anchor':'end'}));});
+    [20,50,80].forEach(e=>{const x=xS(e);svg.appendChild(txt(x,H-12,'$'+e+'M','axlabel',{'text-anchor':'middle'}));});
+    svg.appendChild(el('line',{x1:padL,y1:padT,x2:padL,y2:padT+plotH,class:'axline'}));
+    svg.appendChild(el('line',{x1:padL,y1:padT+plotH,x2:padL+plotW,y2:padT+plotH,class:'axline'}));
+    svg.appendChild(txt(padL+4,padT+10,'EPS','axlabel',{'text-anchor':'start'}));
+    // both reference lines, selected highlighted
+    svg.appendChild(lineFor('stock', mode==='stock'?'var(--gold)':'rgba(245,184,75,.35)'));
+    svg.appendChild(lineFor('debt', mode==='debt'?'var(--amaranth)':'rgba(244,54,76,.35)'));
+    if(mode==='half') svg.appendChild(lineFor('half','var(--teal)','5 4'));
+    // legend
+    svg.appendChild(el('rect',{x:padL+8,y:padT+plotH-44,width:10,height:10,fill:'var(--amaranth)'}));svg.appendChild(txt(padL+22,padT+plotH-35,'Debt','axlabel'));
+    svg.appendChild(el('rect',{x:padL+62,y:padT+plotH-44,width:10,height:10,fill:'var(--gold)'}));svg.appendChild(txt(padL+76,padT+plotH-35,'Stock','axlabel'));
+    const e=+document.getElementById('epsEbit').value, p=eps(e*1e6,mode);
+    const mx=xS(e),my=yS(p);
+    svg.appendChild(el('line',{x1:mx,y1:padT+plotH,x2:mx,y2:my,stroke:'var(--line-soft)','stroke-dasharray':'3 3'}));
+    svg.appendChild(el('circle',{cx:mx,cy:my,r:6,fill:'#fff',stroke:'var(--amaranth)','stroke-width':3}));
+    document.getElementById('epsOut').textContent='$'+p.toFixed(2);
+    document.getElementById('epsEbitV').textContent='$'+e+'M';
+    document.getElementById('epsNote').textContent=fin[mode].label;
+  }
+  document.getElementById('epsEbit').addEventListener('input',draw);
+  document.querySelectorAll('#epsSeg .btnseg').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#epsSeg .btnseg').forEach(x=>x.classList.toggle('active',x===b));mode=b.dataset.mode;draw();}));
+  draw();
+})();
+</script>
+</body>
+</html>
